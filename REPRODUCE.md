@@ -45,7 +45,7 @@ This executes [build.sh](paper/build.sh) in a temporary directory, including thr
 
 ## Lean checks
 
-The four files use Lean 4.33.1 and Mathlib at [0df444a](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474). Three require only Mathlib. [DyadicBridge.lean](DyadicBridge.lean) also uses the counting function and the **types** of the two declarations in [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/1160.lean). It supplies explicit premises and does not use the open theorems as proofs.
+The five files use Lean 4.33.1 and Mathlib at [0df444a](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474). Three require only Mathlib. The other two use the counting function in [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/1160.lean). [DyadicBridge.lean](DyadicBridge.lean) also uses the **types** of the two problem declarations. Neither file invokes an open theorem as a proof.
 
 To set up the pinned dependency in a fresh directory with Git and elan, run the following once. This downloads Lean and the Mathlib cache and can require several gigabytes.
 
@@ -62,6 +62,7 @@ If the project is already built at that revision, pass its directory to `--lean`
 |---|---|---|
 | [Estimates.lean](paper/anc/Estimates.lean) | Cubic optimization in Section 6 and polynomial inequalities from the infinite range in Section 10 | [10 reports](results/paper-estimates.txt) |
 | [CoordinateChange.lean](CoordinateChange.lean) | The counterexample to the uncorrected lift and the corrected multiplicative bijection in all dimensions | [2 reports](results/paper-coordinates.txt) |
+| [DyadicCounts.lean](DyadicCounts.lean) | The group construction, lower bounds over all ranks and the strict cubic estimate in Section 3.1. No assumption about the census. | [7 reports](results/paper-counts.txt) |
 | [Rates.lean](Rates.lean) | Given $S_{11}<2A_{10}$ and the two inequalities (10.2), checks the rates for every $m\ge11$, including the replacement by an arbitrary odd prime. The integer form of $x<2^{-m^2/k}a$ is $x^k2^{m^2}<a^k$ for $k=20,50$. | [1 report](results/paper-rates.txt) |
 | [DyadicBridge.lean](DyadicBridge.lean) | The two thresholds and the original theorem types, conditional on the three inputs below | [6 reports](results/paper-bridge.txt) |
 
@@ -72,6 +73,18 @@ $$
 $$
 
 The paper derives these inputs using the cited census data and group-theoretic estimates. Those arguments remain subject to mathematical review. The axiom reports concern the statements with the indicated premises.
+
+### Comparing the lower bounds
+
+In `DyadicCounts.lean`, `count_grass` bounds the number of kernels for each isomorphism class. The proof of `gaussian_formula` counts independent tuples in two ways. These facts connect the group construction to finite products of integers. For every natural number $m$, the file proves
+
+$$
+\operatorname{lower}(m) < \operatorname{rounded}(m) \le g(2^m).
+$$
+
+Here `lower` takes the floor after summing the rational contributions for all ranks $1\le d<m$. The function `rounded` sums the individual ceilings and adds one for the elementary abelian group. The theorem `example_ten` uses kernel reduction to prove the bound $48{,}675{,}385{,}828\le g(1024)$.
+
+For an additional numerical check, `--lean` appends an evaluation command to a temporary copy of the file. It compares both integers for every $0\le m\le88$ with exact Python calculations. This range includes every call to `lower` in [the paper's verifier](paper/anc/verify.py). For the ceilings, the [driver](reproduce.py) computes Gaussian binomial coefficients by a recurrence in the dimension of the subspace and factors out the power of two in the order of the general linear group. These evaluations are separate from the proofs.
 
 ## Public verification notes
 

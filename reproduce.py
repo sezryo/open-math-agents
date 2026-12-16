@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 """Local reproduction checks for Meng's dyadic group-counting manuscript."""
 import argparse
+from decimal import Decimal
 import hashlib
+from math import prod
 import os
 from pathlib import Path
+import runpy
 import shutil
 import subprocess
 import sys
@@ -45,6 +48,8 @@ def manifest(directory):
 
 def check():
     names = manifest(ROOT)
+    require({"DyadicCounts.lean", "results/paper-counts.txt"} <= names,
+            "Counting supplement missing from the manifest")
     require({"paper/" + n for n in SOURCE_FILES} <= names, "Source manifest incomplete")
     require(manifest(PAPER) == {PDF, ARCHIVE}, "Paper manifest incomplete")
     with tarfile.open(PAPER / ARCHIVE, "r:gz") as archive:
@@ -77,6 +82,56 @@ def python_check(script, result):
     compare([sys.executable, "-IB", script], "results/" + result + ".txt")
 
 
+def rounded_count(m):
+    """Sum the ceilings using the Gaussian recurrence in r and the odd GL factors."""
+    total = 1
+    for d in range(1, m):
+        n, r = d * (d + 1) // 2, m - d
+        if r > n:
+            continue
+        planes = 1
+        for j in range(1, min(r, n - r) + 1):
+            planes, rem = divmod(planes * ((1 << (n - j + 1)) - 1), (1 << j) - 1)
+            require(rem == 0, f"Gaussian division failed at m={m}, d={d}, j={j}")
+        gl = (1 << (d * (d - 1) // 2)) * prod((1 << j) - 1 for j in range(1, d + 1))
+        total += (planes + gl - 1) // gl
+    return total
+
+
+def compare_counts(rows):
+    """Compare exact integers. Some have over 10,000 decimal digits."""
+    lower = runpy.run_path(str(PAPER / "anc/verify.py"))["lower"]
+    require(len(rows) == 89, "Missing numerical comparisons")
+    for m, row in enumerate(rows):
+        fields = row.decode("ascii").split()
+        require(len(fields) == 3 and fields[0] == str(m) and all(t.isdigit() for t in fields),
+                f"Bad numerical output for m={m}")
+        # Decimal reads the full integer exactly without changing Python's digit limit.
+        floor, rounded = (int(Decimal(t)) for t in fields[1:])
+        require(floor == lower(m), f"Floor mismatch for m={m}")
+        require(floor < rounded == rounded_count(m), f"Ceiling mismatch for m={m}")
+    print("Lean and Python agree on both lower bounds for m = 0 through 88.", flush=True)
+
+
+def lean_counts(fc):
+    print("Checking DyadicCounts.lean and evaluating the bounds ...", flush=True)
+    # Keep the theorem file convenient to run by itself, without 600 kB of output.
+    program = (ROOT / "DyadicCounts.lean").read_bytes() + b"""
+#eval do
+  for m in [:89] do
+    IO.println s!"{m} {DyadicCounts.lower m} {DyadicCounts.rounded m}"
+"""
+    with tempfile.TemporaryDirectory() as directory:
+        path = Path(directory) / "CheckCounts.lean"
+        path.write_bytes(program)
+        lines = run(["lake", "env", "lean", "-DwarningAsError=true", "-DautoImplicit=false",
+                     "-DrelaxedAutoImplicit=false", path], fc).splitlines()
+    expected = (ROOT / "results/paper-counts.txt").read_bytes().splitlines()
+    require(lines[:len(expected)] == expected, "Unexpected DyadicCounts axiom report")
+    print("Matched results/paper-counts.txt", flush=True)
+    compare_counts(lines[len(expected):])
+
+
 def lean(fc):
     fc = fc.resolve()
     for project, commit in ((fc, FC_COMMIT), (fc / ".lake/packages/mathlib", MATHLIB_COMMIT)):
@@ -91,6 +146,7 @@ def lean(fc):
                         ("Rates.lean", "rates"), ("DyadicBridge.lean", "bridge")):
         compare(["lake", "env", "lean", "-DwarningAsError=true", ROOT / src],
                 f"results/paper-{result}.txt", fc)
+    lean_counts(fc)
 
 
 def rebuild():

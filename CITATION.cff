@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "Please cite the manuscript when using the results or these verification programs."
 title: "When do groups of order 2^m form a majority? Verification programs and data"
 type: software
-version: "1.0"
+version: "1.1"
 authors:
   - family-names: Meng
     given-names: "Yve (Yiwei)"

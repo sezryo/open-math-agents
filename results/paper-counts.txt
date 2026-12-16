@@ -1,0 +1,7 @@
+'DyadicCounts.count_grass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicCounts.gaussian_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicCounts.rounded_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicCounts.lower_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicCounts.strict_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicCounts.pointwise_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicCounts.example_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
