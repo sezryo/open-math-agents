@@ -1,0 +1,2 @@
+31096 triples, 16475333 ranks, 5514711065 (rank,x) pairs.
+Minimum slack in units of 1/20 of a bit = 1658.

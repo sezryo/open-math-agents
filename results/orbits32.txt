@@ -1,0 +1,3 @@
+Verified 51 pairwise nonisomorphic groups of order 32.
+Character orbits in table order [6, 3, 6, 5, 6, 5, 4, 4, 5, 5, 6, 6, 4, 4, 5, 8, 7, 3, 4, 3, 4, 5, 5, 6, 7, 5, 4, 6, 6, 6, 5, 4, 4, 3, 4, 6, 7, 6, 4, 5, 4, 6, 6, 6, 4, 4, 3, 5, 3, 3, 2]
+700 characters give 247 orbits. This proves g(3104) = 247 using g(32) = 51.

@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Please cite the manuscript when using the results or these verification programs."
+title: "When do groups of order 2^m form a majority? Verification programs and data"
+type: software
+version: "1.0"
+authors:
+  - family-names: Meng
+    given-names: "Yve (Yiwei)"
+preferred-citation:
+  type: unpublished
+  title: "When do groups of order 2^m form a majority?"
+  authors:
+    - family-names: Meng
+      given-names: "Yve (Yiwei)"
+  year: 2026
+  pages: 31
+  status: preprint
+  notes: "Manuscript dated 16 December 2026. Includes computer-assisted proofs."

@@ -1,0 +1,6 @@
+'DyadicBridge.full_sum' depends on axioms: [propext]
+'DyadicBridge.thresholds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicBridge.majority' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicBridge.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicBridge.pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DyadicBridge.eventual' depends on axioms: [propext, Classical.choice, Quot.sound]

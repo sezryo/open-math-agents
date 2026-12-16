@@ -1,0 +1,2599 @@
+\documentclass[11pt,reqno]{amsart}
+\providecommand{\DoNotLoadEpstopdf}{}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.97in,centering,headsep=16pt]{geometry}
+\usepackage{xcolor}
+% Make large mathematical delimiters and operators searchable in pdfTeX.
+\ifdefined\pdfglyphtounicode
+  \newcommand{\mapdelim}[2]{%
+    \pdfglyphtounicode{#1big}{#2}\pdfglyphtounicode{#1Big}{#2}%
+    \pdfglyphtounicode{#1bigg}{#2}\pdfglyphtounicode{#1Bigg}{#2}}
+  \mapdelim{parenleft}{0028}\mapdelim{parenright}{0029}
+  \mapdelim{bracketleft}{005B}\mapdelim{bracketright}{005D}
+  \mapdelim{braceleft}{007B}\mapdelim{braceright}{007D}
+  \mapdelim{floorleft}{230A}\mapdelim{floorright}{230B}
+  \mapdelim{ceilingleft}{2308}\mapdelim{ceilingright}{2309}
+  \mapdelim{radical}{221A}
+  \pdfglyphtounicode{summationtext}{2211}\pdfglyphtounicode{summationdisplay}{2211}
+  \pdfglyphtounicode{producttext}{220F}\pdfglyphtounicode{productdisplay}{220F}
+  \pdfglyphtounicode{parenlefttp}{239B}\pdfglyphtounicode{parenleftbt}{239D}
+  \pdfglyphtounicode{parenrighttp}{239E}\pdfglyphtounicode{parenrightbt}{23A0}
+  \pdfglyphtounicode{bracketleftex}{23A2}\pdfglyphtounicode{bracketleftbt}{23A3}
+  \pdfglyphtounicode{bracketrightex}{23A5}\pdfglyphtounicode{bracketrightbt}{23A6}
+\fi
+\definecolor{inkblue}{RGB}{16,64,112}
+\usepackage[colorlinks=true,allcolors=inkblue,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={When do groups of order 2\string^m form a majority?},
+  pdfauthor={Yve (Yiwei) Meng},
+  pdfkeywords={group enumeration, group cohomology, Erdos problem 1160},
+  pdfsubject={Finite groups, enumeration, and Erdos problem 1160}}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}
+\renewcommand{\thetheorem}{\Alph{theorem}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\numberwithin{equation}{section}
+\newcommand{\F}{\mathbf F}
+\newcommand{\N}{\mathbf N}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Out}{\operatorname{Out}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\gauss}[3]{\genfrac{[}{]}{0pt}{}{#1}{#2}_{#3}}
+\newcommand{\set}[1]{\{#1\}}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{\texttt{arXiv:#1}}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\texttt{doi:#1}}}
+
+\title[When do groups of order $2^m$ form a majority?]{When do groups of order $2^m$ form a majority?}
+\author[Y. Meng]{Yve (Yiwei) Meng}
+\date{16 December 2026}
+\subjclass[2020]{Primary 20D60, Secondary 20D15, 20J06, 20D06}
+\keywords{Group enumeration, Frattini subgroup, Erd\H os problem~1160}
+
+\begin{document}
+
+\begin{abstract}
+Let $g(n)$ count the isomorphism classes of groups of order $n$.
+We prove that $g(2^m)$ exceeds the sum of $g(n)$ over all smaller
+positive orders for every $m\ge7$. If one counts all groups of order
+less than $2^{m+1}$, those of order $2^m$ still form a strict majority
+for every $m\ge8$. Both thresholds are best possible. For $m\ge9$
+the two sums over the remaining orders are less than
+$2^{-m^2/20}g(2^m)$ and $2^{-m^2/50}g(2^m)$. We also prove
+$g(2^a p)<g(2^{a+1})$ for every odd prime $p$ and every integer
+$a\ge5$, as conjectured by Blackburn, Neumann and Venkataraman,
+and determine the best bound of the form
+$g(2^a p)\le 2^{-c(a+1)^2}g(2^{a+1})$.
+The proof combines moments of central extensions at fixed
+abelianization order with counts of $2$-groups admitting an odd-order
+automorphism. An accompanying integer calculation verifies the finite
+range.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Write $g(n)$ for the number of isomorphism classes of groups of order
+$n$. We ask when a single order accounts for more groups than all
+the other orders up to a given bound. Put
+\[
+ F(X)=\sum_{1\le n\le X}g(n),\quad A_m=g(2^m),\quad
+ S_m=F(2^m-1),\quad T_m=F(2^{m+1}-1)-A_m.
+\]
+The indices $m$ and $a$ are nonnegative integers. The sum $S_m$
+counts all groups of smaller order. The sum $T_m$
+also includes the orders strictly between $2^m$ and $2^{m+1}$.
+\[
+\begin{array}{c@{\qquad}rrrrrr}
+\toprule
+ m&4&5&6&7&8&9\\
+\midrule
+ A_m&14&51&267&2328&56092&10494213\\
+ S_m&28&93&319&1268&7012&92804\\
+ T_m&79&268&1001&4684&36712&1265679\\
+\bottomrule
+\end{array}
+\]
+Erd\H os problem 1160 \cite{Bloom} asks whether $g(n)\le A_m$
+whenever $1\le n\le2^m$. Blackburn, Neumann and Venkataraman
+\cite[Questions 22.16--22.18]{BNV} discuss this problem, a comparison
+for orders $2^a p$, and the stronger comparison with $S_m$.
+They suggest $7$ as a possible threshold for the last inequality.
+
+\begin{theorem}\label{thm:threshold}
+One has $S_m\le A_m$ precisely for $m=0$, $m=1$ and $m\ge7$.
+Equality holds only at $m=1$. Moreover,
+\begin{equation}\label{eq:main}
+ S_m<2^{-m^2/20}A_m\qquad(m\ge9).
+\end{equation}
+\end{theorem}
+
+In particular, $g(n)<A_m$ for $1\le n<2^m$ and $m\ge2$.
+For $m\ge7$ this follows by retaining one term. The five smaller
+cases follow from the census. Together with $g(1)=g(2)=1$ this gives
+the pointwise inequality in problem 1160.
+
+What happens as the upper bound passes $2^m$? At $m=7$ there
+are $1268$ groups below order $128$ and $2328$ of order $128$.
+The latter lose their majority by order $255$. This is the last
+interval in which a majority at the left endpoint can be lost.
+
+\begin{theorem}\label{thm:wide}
+The groups of order $2^m$ form a strict majority among the groups
+of order at most $X$ for every $2^m\le X<2^{m+1}$ precisely when
+$m=0$ or $m\ge8$. In fact
+\begin{equation}\label{eq:wide}
+ T_m<2^{-m^2/50} A_m\qquad(m\ge9).
+\end{equation}
+For $m\ge1$ and any odd prime $p$ let
+\[
+ T_m(p)=T_m-g(3\cdot2^{m-1})+g(p\cdot2^{m-1}).
+\]
+Then $T_8(p)<A_8$ and \eqref{eq:wide} holds also with $T_m(p)$
+in place of $T_m$.
+\end{theorem}
+
+It suffices to check the majority at the rightmost integer of the
+interval, where the condition reads $T_m<A_m$. Since
+$S_{m+1}=A_m+T_m$, the theorem also quantifies the asymptotic
+equivalence in \cite[Question 22.18]{BNV}.
+
+The replacement in Theorem~\ref{thm:wide} allows a prime of arbitrary
+size. It leads to the next result. Question 22.17 of \cite{BNV} asks
+whether $g(2^a p)<A_{a+2}$ for every prime $p$. Immediately following
+that question the authors suggest the stronger bound $A_{a+1}$ for
+odd primes once $a\ge5$ \cite[pp.~264--265]{BNV}.
+
+\begin{theorem}\label{thm:prime}
+The inequality $g(2^a p)<A_{a+1}$ holds for every odd prime $p$ if
+and only if $a\ge5$. More precisely, for odd primes $p$,
+\begin{align}
+ g(2^a p)&\le(247/267)^{(a+1)^2/36}A_{a+1} &&(a\ge5),\label{eq:sharpprime}\\
+ g(2^a p)&<2^{-(a+1)^2/50}A_{a+1} &&(a\ge7).\label{eq:primeclaim}
+\end{align}
+There is equality in \eqref{eq:sharpprime} at $a=5$, $p=97$.
+For every prime $p$, including two, we have
+\begin{equation}\label{eq:twostep}
+ g(2^a p)<2^{-(a+2)^2/20}A_{a+2}\qquad(a\ge0).
+\end{equation}
+\end{theorem}
+
+The explicit estimates determine several optimal constants. All
+logarithms without a subscript have base two.
+\begin{corollary}\label{cor:sharp}
+For each row of the following table the entry in the last column is
+the largest $c$ such that $B_m\le2^{-cm^2}A_m$ throughout the given
+range.
+\[
+\begin{array}{ccc}
+\toprule
+ B_m&\text{range}&c\\\midrule
+ S_m & m\ge7 & \log(582/317)/49\\
+ S_m & m\ge8 & \log(14023/1753)/64\\
+ T_m & m\ge8 & \log(14023/9178)/64\\
+ T_m(p) & m\ge8,\ p\ \text{odd prime} & \log(56092/38363)/64\\
+\bottomrule
+\end{array}
+\]
+\end{corollary}
+\begin{proof}
+In each row equality at the initial exponent forces the upper bound
+on $c$. In the last row $T_8(257)=38\,363$ and this is the maximum
+at $m=8$, by \eqref{eq:maxima} and \eqref{eq:initial} below.
+The first two entries are increasing and less than $1/20$,
+and the last two are less than $1/50$, as one checks by raising to
+integer powers. Apply Theorems~\ref{thm:threshold} and~\ref{thm:wide}.
+\end{proof}
+
+\subsection{Prior work}
+For the history of the pointwise question and its attribution to
+Erd\H os and Higman see \cite[pp.~264--265]{BNV}. Those pages also
+describe earlier work of Pantelidakis on odd orders and orders
+$2^a p$. The odd-order result holds for $m\ge3619$.
+Higman \cite{Higman} and Sims \cite{Sims} obtained the leading term
+$2m^3/27$ in $\log_2 A_m$. Estimates on this scale alone leave
+considerable uncertainty in comparing consecutive values.
+Su and Xia \cite[Theorem 1.1 and Corollary 8.10]{SX} proved, in
+particular, that $F(X)/A_m=1+O(2^{-c m^2})$ uniformly on the interval
+in Theorem~\ref{thm:wide}, for some $c>0$. Li and Qiao
+\cite[Corollaries 1.5 and 15.11]{LQ} obtained
+\[
+  S_m/A_m=2^{-2m^2/9+O(m)}
+\]
+and $g(2^a p)<A_{a+2}$ for all sufficiently large $a$, uniformly
+in $p$. A separate Lean development \cite{Lean} proves
+the eventual inequality $S_m\le A_m$. These results settle the
+asymptotic questions. We seek explicit inequalities reaching the small
+values in the table.
+
+Guillabert and Camelo \cite{GC} give a computer-assisted proof of
+the pointwise inequality for all exponents. We build on their central
+extension moment \cite[Lemma 6.2]{GC}, their analysis of the first
+two Frattini layers \cite[Lemma 6.4]{GC}, and ideas from their counts of
+small fixed-point indices and quotient actions
+\cite[Sections 6 and 7]{GC}. We give the arguments needed here,
+including a cohomological proof of the relation estimate. The finite
+calculation below is independent of their case computations.
+We use the classification of finite simple groups through standard
+consequences listed in Section~\ref{sec:mixed}, and the published
+group counts specified in Appendix~\ref{sec:certificate}.
+
+\subsection{Strategy}
+There are two obstacles to an explicit threshold. First, one must
+compare the numbers of $2$-groups at nearby orders. To do this we
+count several central extensions of the same group at once. For the
+small exponents we take the extension classes to be independent. This
+keeps the generator rank fixed and lets us use the distribution of
+ranks at order $1024$. A second choice of independence condition
+also fixes the order of the abelianization, which controls the
+number of cyclic actions. Second, there are many orders just above $2^m$.
+We write them as $2^{m+1-r}u$ with $2^{r-1}<u<2^r$ odd.
+Removing minimal normal subgroups works well for large $r$. For small
+$r$ we separate the count according to how much of the normal
+$2$-core is fixed by odd-order elements. When all such elements have
+large fixed subgroups, we count from a Sylow $2$-subgroup. Otherwise
+we count the possible cores by following the action through their
+successive central layers.
+
+The term $3\cdot 2^{m-1}$ is particularly close to $2^m$ in its
+$2$-part. It requires both the rank refinement and a separate analysis
+of extensions with quotient $\mathfrak S_3$. After these estimates
+the induction has a short form. A majority at $m-1$ gives
+$S_m<2A_{m-1}$. We bound this last quantity and the sum over the open
+interval $(2^m,2^{m+1})$ relative to $A_m$.
+
+Most of the paper is devoted to the estimates for this induction.
+Section~\ref{sec:pure} gives the moments. Sections~\ref{sec:mixed}
+and~\ref{sec:core} deal with arbitrary orders,
+Section~\ref{sec:moving} bounds the number of cores with a prescribed
+fixed-point index, and Sections~\ref{sec:prime}--\ref{sec:four}
+sharpen the bounds for small odd parts and primes. We combine the
+estimates in Section~\ref{sec:compare}, where the range $m\ge1024$
+is settled analytically. Section~\ref{sec:finite} completes the proof
+by integer calculations.
+
+We use $\Omega(n)$ for the number of prime factors with multiplicity,
+$v_p(n)$ for the usual valuation, $n_p=p^{v_p(n)}$ and
+$n_{p'}=n/n_p$. Put $D(d)=d(d+1)/2$.
+
+\section{Extensions and relation ranks}\label{sec:relations}
+
+For a $p$-group $P$ put
+\[
+ d(P)=\dim_{\F_p}P/\Phi(P),\quad e(P)=\log_p|\Phi(P)|,\quad
+ h(P)=\dim_{\F_p}H^2(P,\F_p).
+\]
+Here $\Phi(P)=P^p[P,P]$ is the Frattini subgroup. The first number is
+the minimum size of a generating set. The trivial group has all three
+parameters zero.
+
+\subsection{Counting conventions}
+We recall three cohomological facts, to specify precisely how many
+choices the extension counts allow. We use the usual classification of
+extensions, restriction and transfer, and the Lyndon--Hochschild--Serre
+spectral sequence \cite{Brown,HS}.
+
+\begin{enumerate}
+\item For a fixed action on an abelian kernel $M$, extensions of a
+quotient $Q$ up to equivalence are classified by $H^2(Q,M)$. For
+$M$ a finite abelian $p$-group, restriction to $P\in\mathrm{Syl}_p(Q)$
+is injective in positive degrees, since transfer after restriction
+multiplies by the index. Filtering $M$ as a $P$-module with trivial
+factors of order $p$ gives
+\begin{equation}\label{eq:restrict}
+ |H^2(Q,M)|\le |M|^{h(P)}.
+\end{equation}
+
+\item For a central elementary abelian kernel $L$, the class is a
+linear map $L^*\to H^2(Q,\F_p)$, where $L^*$ is its dual. Changing
+basis in $L$ leaves just the image subspace as a parameter.
+The map is the transgression up to sign. If the extension group $P$
+is a $p$-group, the map is injective exactly when $L\le\Phi(P)$.
+Indeed the five-term sequence identifies its kernel with the image of
+$\Hom(P,\F_p)$ under restriction to $L$.
+
+\item For a possibly nonabelian kernel $K$, fix the outer action
+$Q\to\Out K$. If extensions exist, their equivalence classes form
+a torsor for $H^2(Q,Z(K))$. To see its compatibility with restriction,
+choose sections giving the same lifts of the outer action to $\Aut K$.
+Their factor sets then differ by a central $2$-cocycle, defined up to
+coboundary, and the comparison restricts to subgroups. Thus for a
+$2$-group $K$, an extension is fixed up to equivalence by its outer
+action and the restriction to a Sylow $2$-subgroup of $Q$. When
+counting isomorphism classes we may take outer actions up to conjugacy
+in $\Out K$, by changing the identification of the kernel.
+\end{enumerate}
+
+If $d=d(P)$ and $e=e(P)$, then
+\begin{equation}\label{eq:basic}
+ h(P)\le D(d)+de\le D(d+e).
+\end{equation}
+For an elementary abelian group $h(P)=D(d)$ by the cohomology of a
+cyclic group and the K\"unneth formula. Otherwise take a central
+subgroup of order $p$ in $\Phi(P)$, with quotient $Q$. Such a subgroup
+exists in any nontrivial normal subgroup of a $p$-group. In total
+degree two the spectral sequence gives contributions at most
+$h(Q)-1,d,1$, respectively, from bidegrees $(2,0),(1,1),(0,2)$.
+The subtraction of one uses the injective transgression. Induction
+proves \eqref{eq:basic}.
+
+\subsection{Using the first layer}
+Write $P_1=P$, $P_{j+1}=P_j^2[P_j,P]$ for a $2$-group $P$, so
+$P_2=\Phi(P)$. This series terminates at $1$, as is seen by refining
+a central series into factors of order two. Set
+\[
+ R=\log|P_2/P_3|,\qquad
+ \sigma(d,e)=\sum_{k=0}^{e-1}\min(k,d)=s e-D(s),\qquad s=\min(d,e).
+\]
+
+\begin{lemma}\label{lem:relations}
+For a $2$-group $P$ with parameters $d,e,R$,
+\begin{equation}\label{eq:relations}
+ h(P)\le D(d)+\sigma(d,R)+\min(d,R)(e-R)
+ \le D(d)+\sigma(d,e).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The case $e=0$ follows from \eqref{eq:basic}. Assume $e>0$.
+The squares generate $P_2$, since a group of exponent
+two is abelian. Modulo $P_3$ the square of an element depends only on
+its image in $V=P/P_2$. Choose $R$ elements whose squares span
+$P_2/P_3$, and retain a sublist whose images form a basis for the
+span of their images in $V$. Let $W$ be generated by this sublist of
+size $s\le\min(d,R)$. Every one of the original $R$ images still has
+a representative in $W$, so $\Phi(W)P_3=P_2$.
+
+In fact $\Phi(W)=P_2$. Suppose $\Phi(W)P_j=P_2$ for $j\ge3$ and
+work modulo $P_{j+1}$. Then $WP_j$ is normal because it contains
+$P_2$. Since $P_j$ is now central of exponent at most two,
+$\Phi(WP_j)=\Phi(W)$ is normal as well. Modulo this last subgroup
+the image of $P_2$ is central of exponent at most two. Hence
+$P_3\le\Phi(W)$ in the current quotient. Using $\Phi(W)P_3=P_2$
+gives $\Phi(W)P_{j+1}=P_2$ in $P$, proving the assertion by induction.
+
+Consider $W/P_3$ as a central extension of $\F_2^s$ by $P_2/P_3$.
+In the mod-two spectral sequence a basis $z_1,\ldots,z_R$ of the
+kernel dual transgresses to independent quadrics $q_1,\ldots,q_R$
+in $H^*(\F_2^s,\F_2)=\F_2[X_1,\ldots,X_s]$. The contribution of
+$(2,0)$ is at most $D(s)-R$. In $(0,2)$ the products $z_i z_j$,
+$i<j$, have independent differentials $q_i z_j+q_j z_i$, leaving
+dimension at most $R$.
+
+The contribution of $(1,1)$ is bounded by the dimension of the
+relations $\sum_i f_i q_i=0$ with $f_i$ linear. Choose a basis of the
+quadrics with distinct leading monomials in any monomial order.
+The $s$ products of the $i$th leading monomial with the variables
+share at most one monomial with the products of each earlier one.
+Indeed, two distinct monomials of degree two have at most one common
+multiple of degree three. Thus at most $\min(s,i-1)$ of these $s$
+products fail to contribute a new leading monomial. This bounds the
+dimension of the relations by $\sigma(s,R)$.
+
+It follows that $h(W/P_3)\le D(s)+\sigma(s,R)$. Restoring $P_3$
+through $e-R$ central factors of order two in the Frattini subgroup
+adds at most $s$ per factor by the proof of \eqref{eq:basic}.
+Enlarge $W$ to $P$ by steps of index two. Each intermediate group
+has Frattini subgroup $P_2$, since it contains $W$. If $U$ has
+index two in $U'$ and $d(U)=j$, the spectral sequence for
+$U\lhd U'$ gives $h(U')\le h(U)+j+1$. Summing adds
+$D(d)-D(s)$. Now increase $s$ to $\min(d,R)$ in the error terms.
+The last inequality follows by summing $\min(k,d)$ for $R\le k<e$.
+\end{proof}
+
+The reduction to $W$ lets us use the elementary leading-monomial
+argument only once. It gives the form of the estimate from
+\cite[Lemmas 3.11 and 6.4]{GC} needed throughout this paper.
+
+\section{Bounds at powers of two}\label{sec:pure}
+
+For a prime power $q$ write $\gauss{n}{j}{q}$ for the number of
+$j$-subspaces of $\F_q^n$, taken to be zero outside $0\le j\le n$.
+In this range
+\begin{equation}\label{eq:gauss}
+ q^{j(n-j)}\le\gauss{n}{j}{q}\le
+ \min\{q^{nj},4q^{j(n-j)}\}.
+\end{equation}
+The product formula proves both estimates, using
+$\prod_{i\ge1}(1-2^{-i})\ge(1-1/2)(1-1/4)(1-\sum_{i\ge3}2^{-i})>1/4$.
+
+\subsection{Lower bounds}
+The central extensions of $\F_2^d$ by an elementary abelian Frattini
+subgroup of rank $e$ are parametrized, up to change of basis on the
+kernel, by $e$-subspaces of $H^2(\F_2^d,\F_2)$. Two extensions yield
+isomorphic groups exactly when the subspaces are in the same
+$\GL_d(2)$-orbit, since the kernel is characteristic. Distinct ranks
+give disjoint families. Consequently for $m\ge2$ the usual
+quadratic-map count \cite{Higman,GC} gives
+\begin{equation}\label{eq:lower}
+ A_m\ge L_m:=
+ \left\lfloor\sum_{d=1}^{m-1}
+ \frac{\gauss{D(d)}{m-d}{2}}{|\GL_d(2)|}\right\rfloor .
+\end{equation}
+We also have
+\begin{equation}\label{eq:Q}
+ \log A_m>Q(m):=\frac{2m^2(m-6)}{27}\qquad(m\ge6).
+\end{equation}
+Indeed take $e=\floor{m/3}+1$ and $d=m-e$. The corresponding
+orbit count exceeds $2^{e(D(d)-e)-d^2}$. On subtracting $Q(m)$
+from the exponent one gets $m/3-2$, $m/3-26/27$ and
+$2m/9-7/27$ for $m\equiv0,1,2\pmod3$, respectively.
+
+\begin{remark}
+One can also describe these orbits using a bilinear representative
+$B$ of a central cocycle and the square map $x\mapsto B(x,x)$
+\cite{PY}. There is a small point about the converse in
+\cite[Lemma 3.3]{GC}. If $B'(\alpha x,\alpha x)=\psi B(x,x)$ for
+linear isomorphisms $\alpha,\psi$, the discrepancy
+$C(x,y)=B'(\alpha x,\alpha y)-\psi B(x,y)$ is alternating.
+The coordinate change on the group is
+\[
+ (x,w)\longmapsto
+ \left(\alpha x,\ \psi w+\sum_{i<j}x_ix_j C(e_i,e_j)\right).
+\]
+The polarization of the added term is $C$, which proves
+multiplicativity. The linear change alone can fail, for example for
+$B=B'=x_1y_2$ with the two coordinates interchanged and $\psi=1$.
+\end{remark}
+
+\subsection{Upper bounds by generator rank}
+For any prime $p$ define
+\begin{equation}\label{eq:weights}
+ W_p(d,e)=
+ \begin{cases}
+ eD(d)+\binom e3-\binom{(e-d)_+}3,&p=2,\\
+ de(d+e)/2,&p>2,
+ \end{cases}
+ \qquad x_+=\max(x,0).
+\end{equation}
+Its increment in $e$ is $D(d)+\sigma(d,e)$ for $p=2$ and
+$D(d)+de$ otherwise. Its increment in $d$ is at least $e$.
+The number of groups with parameters $p,d,e$ is at most $p^{W_p(d,e)}$.
+In fact for $e>0$ we may remove a central subgroup of order $p$ in
+$\Phi(P)$, retaining $d$. For quotient $U$ the number of ways back is
+at most $(p^{h(U)}-1)/(p-1)$, by the nonzero extension classes up to
+scalars. Use Lemma~\ref{lem:relations} or \eqref{eq:basic} and induct.
+
+Put $W(a)=\max_{d+e=a}W_2(d,e)$. We will use
+\begin{equation}\label{eq:weightmax}
+ W(a)\le a^3/12+a^2/8,\qquad W_p(d,e)\le(d+e)^3/8\quad(p>2).
+\end{equation}
+Indeed $\binom e3-\binom{(e-d)_+}3\le(e^3-(e-d)_+^3)/6$
+for integer $d,e\ge0$. The cubic part after this replacement is
+$(a^3-|d-e|^3)/12$, and $de/2\le a^2/8$.
+
+For $b=d+e$ let $U(b,d)=1$ if $e=0$ or $d=1$. For $2\le d<b$ take
+the smaller of $2^{W_2(d,e)}$ and
+\begin{equation}\label{eq:rank}
+ \sum_{R=1}^{\min(e,D(d))}
+ 2^{\min\{D(d)R,R(D(d)-R)+2\}+
+ (e-R)(D(d)+\sigma(d,R))+\min(d,R)\binom{e-R}2}.
+\end{equation}
+This bounds the number of groups of order $2^b$ and rank $d$.
+To prove \eqref{eq:rank}, first form $P/P_3$, with at most
+$\gauss{D(d)}R2$ choices. Restore the $e-R$ remaining factors
+of order two as in Lemma~\ref{lem:relations}. The value of $R$
+stays fixed, so that \eqref{eq:relations} sums to the exponent shown
+after applying \eqref{eq:gauss} to the first layer.
+
+We record the error term with a little room for later use. Put
+\begin{equation}\label{eq:expense}
+ E^+(d,e)=
+ \begin{cases}
+ \floor{de(e-d)/2+(e-d)^2/4},&2d<e,\\
+ \floor{e^3/8},&2d\ge e .
+ \end{cases}
+\end{equation}
+For $1\le R\le e$ one has
+\begin{equation}\label{eq:extra}
+ (\sigma(d,R)+R)(e-R)+\min(d,R)\binom{e-R}2\le E^+(d,e).
+\end{equation}
+Replacing $d$ by $\max(d,R)$ makes the left side $eR(e-R)/2$,
+which is at most $e^3/8$. When $2d<e$ this bound for $R\le d$
+is at most $de(e-d)/2$. For $R\ge d$ the left side equals
+\[
+ \tfrac12 d(e-R)(e+R-d)+(R-d)(e-R).
+\]
+The first term decreases with $R\ge d$, and the second is at most
+$(e-d)^2/4$. If $R$ is omitted from the parenthesis
+$\sigma(d,R)+R$, the square term $(e-d)^2/4$ can therefore be dropped.
+
+In the sequel $E(d,e)$ denotes $E^+(d,e)$ for $d+e>64$.
+For $d+e\le64$ take $E(d,e)$ to be the maximum of the left side of
+\eqref{eq:extra} over $1\le R\le\min(e,D(d))$, or zero for an
+empty range. The restriction $R\le D(d)$ follows from the injective
+transgression on the first central layer.
+
+It follows that for $b\ge1$,
+\begin{equation}\label{eq:cubic}
+ \log A_b\le U_*(b):=\frac{2b^3}{25}+\frac{b^2}{8}+2\log b.
+\end{equation}
+Indeed, use the $D(d)R$ option in \eqref{eq:rank} and the last
+observation. For $d\le b/3$ the cubic part is at most $de^2/2\le
+2b^3/27$. For $d\ge b/3$ it is at most $ed^2/2+e^3/8$, whose maximum
+there is $2b^3/25$ at $d=3b/5$. The quadratic part is at most $de/2$
+and we sum at most $b^2$ terms including the elementary abelian group.
+
+\subsection{A forward bound for ratios}\label{sec:moment}
+An upper bound at order $2^b$ and a lower bound at $2^m$ can be far
+apart even on the logarithmic scale. The next moment inequality
+propagates a useful ratio for a distant pair of orders to successively
+closer ones.
+
+Let $U_b$ be any upper bound for $A_b$ and let $L\le A_m$ be positive.
+For a $2$-group $T$ put $t(T)=\dim_{\F_2}\Omega_1 Z(T)$, using the
+central elements of order dividing two. For $0\le t\le m$ set
+\begin{equation}\label{eq:mu}
+ \mu_t=U_{m-t}\sum_{j=0}^{\min(t,D(m-t))}\gauss{D(m-t)}j2.
+\end{equation}
+This bounds the number of groups $T$ of order $2^m$ with $t(T)\ge t$.
+One can divide by a central elementary abelian subgroup of rank $t$,
+then choose the image subspace of the extension class. Use
+\eqref{eq:basic} on the quotient.
+
+\begin{lemma}\label{lem:ratio}
+For $1\le b<m-1$ put $k=m-b$ and
+\[
+ M_k=\min\left(2^{km},\ \sum_{t=0}^m 2^{kt}\min(1,\mu_t/L)\right).
+\]
+Start with $\gamma_b=\log L-\log U_b$ for all $1\le b<m$.
+In order of increasing $b$ replace
+\begin{equation}\label{eq:ratio}
+ \gamma_{b+1}\ \longleftarrow\
+ \max\left(\gamma_{b+1},\frac{(k-1)\gamma_b-\log M_k}{k}\right).
+\end{equation}
+Then $\Gamma_j:=\gamma_{m-j}\le\log(A_m/A_{m-j})$ for $1\le j<m$.
+\end{lemma}
+
+\begin{proof}
+For each $P$ of order $2^b$, let $o_l(P)$ count $\Aut P$-orbits
+on $H^2(P,\F_2)^l$. Projection onto the individual orbits is
+surjective, so $o_k(P)\ge o_1(P)^k$. Each group of order $2^{b+1}$
+has a central involution, whence $\sum_P o_1(P)\ge A_{b+1}$.
+On the other hand, $o_k(P)$ counts extensions with a marked injection
+of $\F_2^k$ into the centre and with quotient isomorphic to $P$.
+For a fixed middle group $T$, there are at most $2^{kt(T)}$ markings.
+The power mean inequality now gives the moment bound of
+\cite[Lemma 6.2]{GC},
+\[
+ \frac{A_{b+1}^k}{A_b^{\,k-1}}\le \sum_P o_k(P)
+ \le\sum_{|T|=2^m}2^{kt(T)}\le A_m M_k.
+\]
+The last sum runs over isomorphism classes. Taking logarithms proves
+the update.
+\end{proof}
+
+For the infinite range we use a consequence with no central census.
+Using $M_l\le 2^{lm}$ in \eqref{eq:ratio}, dividing each update by
+$l-1$, and summing gives
+\begin{equation}\label{eq:harmonic}
+ \frac1j\log\frac{A_m}{A_{m-j}}
+ \ge\frac{Q(m)-U_*(m-k)}{k}
+          -m\sum_{l=j}^{k-1}\frac1l
+ \qquad(1\le j\le k<m,\ m\ge6).
+\end{equation}
+
+\subsection{Moments at fixed rank and abelianization order}\label{sec:rankmoment}
+
+The loss from marking an arbitrary central subgroup in
+Lemma~\ref{lem:ratio} can be large for small $m$. We can direct
+the marking into the Frattini subgroup or even the derived subgroup.
+The first choice keeps the rank fixed. The second also keeps the
+abelianization fixed.
+
+Throughout this subsection $D_*(P)$ denotes either $\Phi(P)$ or
+$P'=[P,P]$, with the same choice for all groups under consideration.
+For $1\le d\le c\le n$ write $a_*(n,d,c)$ for the number of groups
+of order $2^n$ and rank $d$ with $|P/D_*(P)|=2^c$. For
+$D_*=\Phi$ we always take $c=d$ and abbreviate the count to
+$a(n,d)$. Let $\pi(c,d)$ be the number of partitions of $c$
+into $d$ positive parts. Then $a_*(c,d,c)=\pi(c,d)$ in both
+conventions.
+
+\begin{lemma}\label{lem:transgression}
+For each $2$-group $P$ of rank $d$ there is an $\Aut P$-invariant
+subspace $E_*(P)$ of $H^2(P,\F_2)$ of dimension
+\[
+ \delta=0\quad(D_*=\Phi),\qquad \delta=d\quad(D_*(P)=P').
+\]
+For a central extension of $P$ by $L=\F_2^k$ with middle group $T$,
+one has $L\le D_*(T)$ exactly when the $k$ extension classes are
+independent modulo $E_*(P)$.
+\end{lemma}
+
+\begin{proof}
+For $\Phi$ this is the transgression criterion of
+Section~\ref{sec:relations} with $E_*=0$. For the derived subgroup
+let $B=P/P'$ and take the classes inflated from abelian extensions of
+$B$ by $C_2$. They form an invariant subspace, since the Baer sum
+of abelian extensions is abelian. There are $2^d$
+abelian extension classes before inflation, since for each cyclic
+factor of $B$ the corresponding power of a lift of its generator
+is an arbitrary kernel element. Inflation on this subspace is
+injective. If the pullback splits, the resulting lift of $P\to B$
+into the abelian extension factors through $B$ and splits the
+original extension.
+
+For $k=1$ the class lies in this subspace exactly when $L\cap T'=1$.
+In fact in this case $T/T'$ is an extension of $B$ by $L$, and the
+natural map $T\to P\times_B(T/T')$ is injective and has image of
+full order. Conversely in such a pullback the kernel embeds into an
+abelian quotient of $T$. For larger $k$, push out along a nonzero
+linear functional on $L$. The resulting class is in $E_*(P)$
+exactly when the functional vanishes on $L\cap T'$. This proves the
+criterion.
+\end{proof}
+
+Fix $1\le d\le c<m$, put $e=m-c$, and let $0<L\le A_m$.
+Take any upper bounds $V_*(n,d,c)\ge a_*(n,d,c)$.
+For $1\le t\le e$ put
+\begin{equation}\label{eq:rankcaps}
+ C_t=\min\left\{L,\ V_*(m-t,d,c)
+       \gauss{h_{m-t}}{t}{2}\right\},
+ \qquad
+ h_n=\begin{cases}
+ D(d),&n=c,\\
+ D(d)+\sigma(d,n-d),&n>c.
+ \end{cases}
+\end{equation}
+If $e\le D(d)$ we may also take the minimum of $C_e$ with
+\begin{equation}\label{eq:ranklast}
+ V_*(c+j,d,c)\gauss{D(d)-j}{e-j}{2}\qquad(1\le j\le e).
+\end{equation}
+Write $[t]_k=\prod_{i=0}^{k-1}(2^t-2^i)$, zero for $t<k$.
+
+\begin{lemma}\label{lem:rankmoment}
+Start with $R_c=\pi(c,d)$. For $c\le n<m-1$ in increasing order
+put $k=m-n$ and
+\begin{align}
+ M'_k&=\sum_{t=k}^e([t]_k-[t-1]_k) C_t,\notag\\
+ R_{n+1}&=\min\left\{V_*(n+1,d,c),\
+ 2^{\delta+k-1}R_n+
+ \left\lceil\left(R_n^{\,k-1} M'_k\right)^{1/k}\right\rceil
+ \right\}. \label{eq:rankmoment}
+\end{align}
+Then $L\,a_*(n,d,c)/A_m\le R_n$ for $c\le n<m$.
+\end{lemma}
+
+\begin{proof}
+For $T$ counted at order $2^m$ write $Z_*(T)=\Omega_1 Z(T)\cap D_*(T)$.
+The number of such $T$ with $\dim Z_*(T)\ge t$, multiplied by $L/A_m$,
+is at most $C_t$. Indeed, dividing by a $t$-subspace leaves the same
+parameters $d,c$. The extension class gives an injective transgression.
+Use Lemma~\ref{lem:relations} and, at $n=c$, the fact that
+$h(B)=D(d)$ for any abelian $2$-group of rank $d$ by the K\"unneth
+formula.
+
+When $t=e$ we have $Z_*(T)=D_*(T)$, and $T$ is an extension
+of an abelian group $B$ of order $2^c$ by an elementary abelian
+central subgroup. Its image subspace in $H^2(B,\F_2)$ determines
+it up to the action of $\Aut B$. Consider a $j$-subspace of that
+image. The corresponding group is obtained from $T$ by dividing
+by the annihilator in $D_*(T)$ and still has parameters $d,c$.
+The kernel in that group is again its characteristic subgroup $D_*$.
+Hence its isomorphism type specifies $B$ up to isomorphism and the
+$j$-subspace up to $\Aut B$. There are at most $V_*(c+j,d,c)$
+possibilities over all $B$. The choices of a containing $e$-subspace
+give \eqref{eq:ranklast}.
+
+For $P$ counted at order $2^n$ let $o(P)$ count orbits on classes
+outside $E_*(P)$. The number of orbits on ordered $k$-tuples
+independent modulo $E_*(P)$ is at least
+$(o(P)-2^{\delta+k-1})_+^k$. Indeed, after fixing fewer than $k$
+entries, their span together with $E_*(P)$ meets at most
+$2^{\delta+k-1}$ individual orbits. Distinct lists of individual
+orbits give inequivalent tuples.
+
+Abbreviate $a_*(n,d,c)$ to $a_n$. Every group counted by $a_{n+1}$
+has a central involution in $D_*$ since $n+1>c$, giving
+$\sum_P o(P)\ge a_{n+1}$. By Lemma~\ref{lem:transgression}, each
+independent tuple counts an extension marked by an injection into
+$Z_*(T)$. At dimension $t$ there are at most $[t]_k$ such markings.
+Writing $[t]_k$ as a sum of its successive differences and using
+the tail bounds $C_t$, the power mean argument gives
+\[
+ (a_{n+1}-2^{\delta+k-1}a_n)_+^k
+ \le a_n^{\,k-1}\frac{A_m}{L}M'_k .
+\]
+This also holds when $a_n=0$, since then $a_{n+1}=0$.
+After normalization by $L/A_m$ the result follows by induction.
+\end{proof}
+
+We specify the bounds used in the calculation. Let $V(n,d)$ be an
+upper bound for $a(n,d)$. Take $V_*(n,d,c)=V(n,d)$ for the Frattini
+subgroup. For the derived subgroup put $j=n-c$ and use
+\begin{equation}\label{eq:derivedbound}
+ V_*(n,d,c)=\min\left\{V(n,d),\
+ \pi(c,d)\,U_j\,2^{d\binom j2+jD(d)}\right\}.
+\end{equation}
+Here $U_j$ is any upper bound for $A_j$. Choose the abelian quotient
+and the derived subgroup of order
+$2^j$. An outer action can be taken in a fixed Sylow $2$-subgroup of
+the outer automorphism group of the kernel. Its order is at most
+$2^{\binom j2}$ by the automorphism bound proved in
+Lemma~\ref{lem:actions} below. We need $d$ images, and
+\eqref{eq:restrict} gives the remaining factor.
+
+For $V(n,d)$ we allow $U(n,d)$ and any total upper bound for $A_n$.
+For $n=d+1$ we also use
+\begin{equation}\label{eq:eone}
+ a(d+1,d)\le 3(1+\floor{d/2}).
+\end{equation}
+Indeed, a nonzero quadratic form on $\F_2^d$ determines such
+a group, up to linear changes of variables. The alternating polar
+form has rank $2j$ for $0\le j\le\floor{d/2}$. On its radical the
+quadratic form is linear. If this functional is nonzero, the form has
+one type, since a radical vector of value one can be added to basis
+vectors to adjust all their values. If it vanishes, there are at most
+two types on the nonsingular quotient, by the classification of
+quadratic forms over $\F_2$. Equivalently, split off hyperbolic
+planes until an anisotropic plane or the zero space remains. A
+nonsingular space of dimension at least four has an isotropic vector
+by adding vectors of equal value from two orthogonal planes.
+
+For $2\le l\le5$ we use the following counts $c_l=a(10,10-l)$
+from \cite{Burrell,GRPS}, with details in Appendix~\ref{sec:certificate}.
+\[
+\begin{array}{c|rrrr}
+ l&2&3&4&5\\\hline
+ c_l&2965&726896356&48006401770&745221348
+\end{array}
+\]
+Putting $s=10-l$, we have
+\begin{equation}\label{eq:addrank}
+ a(d+l,d)\le c_l\,2^{\,l(D(d)-D(\min(d,s)))} .
+\end{equation}
+For $d\le s$ take a direct product with $s-d$ copies of $C_2$.
+This is injective on isomorphism classes by Krull--Remak--Schmidt.
+For $d>s$, use the subgroup $W$ from the proof of
+Lemma~\ref{lem:relations}. Its rank is at most $l\le s$, so we can
+enlarge $W$ to a subgroup of rank $s$ with the same Frattini subgroup
+as the whole group. This subgroup has order $1024$. Restore the
+other generators one at a time. At rank $j$ choose generators for a
+representative already constructed. The new generator's square and
+its commutators with those $j$ generators all lie in the common
+Frattini subgroup of order $2^l$. They determine the extension,
+since they prescribe conjugation and the square of a lift of the
+nonidentity coset. Multiplying the bounds $2^{l(j+1)}$ for
+$s\le j<d$ proves \eqref{eq:addrank}.
+
+\section{Counting groups of mixed order}\label{sec:mixed}
+
+We use the following consequences of finite simple group theory.
+For a nonabelian simple group $T$ put $w=|T|_{2'}$. Then
+\begin{equation}\label{eq:simple}
+ |T|\ge60,\quad 4\mid |T|,\quad |T|_2<w,\quad
+ |\Out T|<\log|T|.
+\end{equation}
+There are at most two possible $T$ of any one order. The odd part
+contains at least two distinct primes by Burnside's two-prime theorem.
+Evenness follows from Feit--Thompson \cite{Feit}, and a Sylow
+$2$-subgroup of order two would give a normal complement by transfer.
+For the Sylow bound in Lie type see \cite[Theorem 3.6]{KLST} and
+\cite[p.~1]{GNP}. For alternating groups of degree $n$, use
+$v_2(n!/2)\le n-2$ and $n!/2>4^{n-2}$ for $n\ge6$, and check degree
+$5$ directly. For the sporadic groups it follows from the
+orders in \cite{Atlas}. The last estimate is \cite[Theorem 1]{Kohl},
+and the multiplicity bound is stated in \cite[Lemma 2.5]{BEJ}.
+We also use the theorem of Guralnick and Kantor \cite[p.~745]{GK} that any
+nonidentity element of $T$ belongs to a generating pair.
+
+\subsection{Removing a minimal normal subgroup}\label{sec:remove}
+Suppose $|G|=n$, $N$ is minimal normal and $Q=G/N$. For a Sylow
+$p$-subgroup of $G$ use the parameters $d_p,e_p$ from
+Section~\ref{sec:relations}. The Sylow subgroups of $Q$ are images of
+Sylow subgroups of $G$. In particular both parameters are
+nondecreasing when passing from $Q$ to $G$, since the Frattini subgroup
+maps onto the Frattini subgroup of a quotient.
+
+First let $N$ be elementary abelian of order $p^t$. As a $Q$-module
+it is simple. There are at most $n_{p'}$ choices of isomorphism type.
+In fact each simple module has a nonzero vector fixed by a Sylow $p$-subgroup
+$P$ of $Q$, hence is a quotient of the permutation module on $Q/P$.
+The number of distinct simple quotients is at most the dimension of
+this module. If $t>1$ we may even use $\floor{(n_{p'}-1)/t}$
+since the trivial module is a composition factor and each distinct
+simple quotient of dimension $t$ requires $t$ further dimensions.
+For $p=2,t=1$ there is only one choice. For $p=3,t=1$
+there are at most $2^{d_2}$, since a map to $C_2$ is determined by
+its restriction to a Sylow $2$-subgroup.
+
+Write $d=d(P)$ and $e=e(P)$. If $\widetilde P$ is the preimage of
+$P$, put $s=d(\widetilde P)-d$ and $l=t-s$. For each module the
+number of extension classes giving this $s$ is at most
+\begin{equation}\label{eq:ranklift}
+ \gauss ts p p^{l h(P)}.
+\end{equation}
+Indeed $N_0=N\cap\Phi(\widetilde P)$ has dimension $l$. It is
+$P$-invariant, and the extension over $P$ modulo $N_0$ splits.
+A complement to the image of $N$ in the Frattini quotient pulls
+back to a subgroup meeting $N$ in $N_0$ and mapping onto $P$.
+Consequently the restriction class is in the image of $H^2(P,N_0)$.
+Now count all possible subspaces $N_0$ and use \eqref{eq:restrict}.
+This is the rank refinement used in \cite[Proposition 5.6]{GC}.
+
+If $N=T^k$ with $T$ nonabelian simple, it is centreless.
+By the outer action count, there are at most
+\begin{equation}\label{eq:outer}
+ \bigl(|\Out T|^k k!\bigr)^{d(Q)}
+\end{equation}
+choices for fixed $Q,T,k$, where here $d(Q)$ denotes the minimum
+number of generators of an arbitrary group. In fact
+$\Out(T^k)=\Out(T)\wr\mathfrak S_k$.
+We have $d(Q)\le\Omega(|Q|)$ and also
+$d(Q)\le d_2(Q)+\Omega(|Q|_{2'})$, by starting with generators for
+a Sylow $2$-subgroup and enlarging the subgroup until it is $Q$.
+
+\subsection{Summing over the choices of normal subgroups}
+The following device keeps the cost of the different primes separate.
+Give each isomorphism class of order $n$ the weight
+\[
+ \prod_{p\mid n}p^{-W_p(d_p,e_p)}.
+\]
+For the elementary abelian step the increase in $W_p$ is at least
+$l h(P)+sl$. Indeed increase $e$ by $l$ first, and then $d$ by $s$.
+Thus by \eqref{eq:ranklift} the sum of weights above $Q$ for each
+module is at most the weight of $Q$ times
+\[
+ \sum_{s=0}^t\gauss ts p p^{-s(t-s)}\le 2^t .
+\]
+For $t=1,2,3$ this follows by direct substitution and for $t\ge4$
+by $2+4(t-1)\le2^t$. The other Sylow subgroups are unchanged.
+For centreless steps the weight cannot increase, so we use
+\eqref{eq:outer} unchanged.
+
+Iterate to the trivial group. For a fixed order $n$ and
+$N=\Omega(n)$ the sequence of removals can be encoded by a word of
+$N$ primes, segmented into blocks. A block lists the prime divisors
+with multiplicity of one removed subgroup, in increasing order.
+There are at most $N!/\prod_p v_p(n)!$ words and $2^N$ choices of
+cuts. A block of length $l$ consisting of a single prime repeated
+$l$ times has already cost $2^l$ per module. For any other block
+there are at most $2l\le2^l$ labels $(T,k)$, by the multiplicity
+bound. We have therefore accounted for the sequences of removals
+and the elementary extension costs by the single factor
+\begin{equation}\label{eq:words}
+ 2^{2N}\frac{N!}{\prod_p v_p(n)!}.
+\end{equation}
+We still have to pay for the module choices and the outer actions.
+
+Suppose $n\le 2^m$ and write $K$ for the total number of nonabelian
+simple factors over all blocks. A block $T^k$ contributes at most
+$k\log m$ times $\Omega(|Q|)$ to the logarithm of the outer action
+count, since $k\log|T|\le m$. If $K'$ such factors have been removed
+up to and including this block, then
+$\Omega(|Q|)\le\min(N-4K',m-K'\log60)$. The sum of $kK'$ is at
+least $K^2/2$. Hence the total logarithmic cost is at most
+\begin{equation}\label{eq:outertotal}
+ \min\{K(N-2K),m^2/11\}\log m,
+\end{equation}
+using $mK-\tfrac12 K^2\log60\le m^2/(2\log60)$. The first bound is
+increasing for $0\le K\le N/4$.
+
+For module choices, count pairs of prime occurrences in different
+blocks. Removing $p^t$ charges at most $(\log q)/t$ to each pair
+of a removed $p$ and a remaining $q\ne p$. Each such pair is used
+at most once. A singleton $2$ charges nothing. Thus a pair $2,q$,
+$q$ odd, costs at most $\max(1,(\log q)/2)$, and a pair of odd
+primes costs at most the larger logarithm.
+
+\begin{proposition}\label{prop:broad}
+Suppose $u<2^r$ is odd, $r\ge2$ and $a\ge0$. Put
+\[
+ \alpha=53/84,\quad h_0=\floor{\alpha r},\quad n_0=a+h_0,\quad
+ k_0=\min(\floor{a/2},\floor{h_0/2},\floor{n_0/4}),\quad l=a+r.
+\]
+Then $\log g(2^a u)\le B_{\rm ord}(r,a)$, where
+\begin{align}
+ B_{\rm ord}(r,a)={}&W(a)+r^3/20+\alpha(ar+r^2/2)+2n_0+h_0\log l\notag\\
+ &+\min\{k_0(n_0-2k_0),l^2/11\}\log l.\label{eq:broad}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+We have $1/\log 3<\alpha$ since $3^{53}>2^{84}$.
+In removing the weights, the cost for odd primes is at most
+\[
+ \sum_{p\mid u}v_p(u)^3\log p/8
+ \le (\log u)^3/(8\log^2 3)<r^3/20
+\]
+by \eqref{eq:weightmax}. Each pair $2,q$ costs at most
+$\alpha\log q$, and each odd pair $p,q$ costs at most
+$\alpha\log p\log q$. This gives the mixed term.
+In \eqref{eq:words}, one can form the word by inserting the odd
+occurrences successively into the string of twos. There are at most
+$h_0$ insertions with at most $l$ choices each. Finally $K\le k_0$ in
+\eqref{eq:outertotal}, since each simple factor uses at least two
+twos and two odd primes.
+\end{proof}
+
+\subsection{A refinement for short intervals}\label{sec:bins}
+The finite calculation also groups orders according to the exponent
+of $3$. Suppose $2^a3^b z<2^m$, with $(z,6)=1$ and $z\le V$.
+Set $c=\floor{\log_5 V}$, $Y=\ceil{\log V}$ if $c>0$ and $Y=0$
+otherwise, and put
+\[
+ n_0=a+b+c,\qquad k_0=\min(\floor{a/2},c,\floor{n_0/4},\floor{10m/59}).
+\]
+The argument just given yields
+\begin{align}
+ \log g(2^a3^b z)\le{}&
+ W(a)+\tfrac85\, b\floor{b/2}\ceil{b/2}/2+c^2Y/8 \notag\\
+ &+ab+aY/2+bY+(c-1)_+(Y-c)\notag\\
+ &+2n_0+\log\frac{n_0!}{a!\,b!}
+      + k_0(n_0-2k_0)\log m. \label{eq:bins}
+\end{align}
+Indeed $\log3<8/5$, and a $2,3$ pair costs at most one. For $q\ge5$
+a $2,q$ pair costs at most $(\log q)/2$, and a $3,q$ pair at most
+$\log q$. Among $c'$ occurrences from $z$, the sum of the larger
+logarithms is at most $(c'-1)(Y-c')$ for $c'\ge1$, since each
+smaller logarithm is at least two. This increases up to $c$.
+Each nonabelian simple factor consumes a prime at least five and
+has logarithmic order greater than $59/10$. These observations give
+all the refinements in \eqref{eq:bins}.
+
+\section{The quotient by the normal 2-core}\label{sec:core}
+
+For the rest of the counting argument write
+\begin{equation}\label{eq:setup}
+ |G|=2^a u,\quad K=O_2(G),\quad H=G/K,\quad
+ |H|=2^i u,\quad |K|=2^b,\quad b=a-i,
+\end{equation}
+where $u>1$ is odd. Unless specified otherwise $2^{r-1}<u<2^r$.
+Then $O_2(H)=1$. Let $S\in\mathrm{Syl}_2(H)$
+and let $P$ be its preimage in $G$. In particular $P$ is a Sylow
+$2$-subgroup of $G$. Write $d=d(K)$, $e=b-d$ and $V=K/\Phi(K)$.
+
+\begin{lemma}\label{lem:valuation}
+In \eqref{eq:setup} one has $i\le(5/2)\log_3 u-1$. For
+$2^{r-1}<u<2^r$ this implies $i\le\floor{8r/5}-1$. For small $r$ the
+following bounds hold.
+\[
+\begin{array}{c|rrrrrrr}
+ r&2&3&4&5&6&7&8\\\hline
+ i\text{ at most}&1&2&4&5&6&9&10
+\end{array}
+\]
+If $r=i=4$ then $u=9$, and $H$ is a semidirect product of a normal
+group of order nine by $S$, with $d(S)\le3$.
+\end{lemma}
+
+\begin{proof}
+Let $J$ be the solvable radical of $H$. Its Fitting subgroup is odd.
+A Sylow $2$-subgroup of $J$ acts faithfully on the product of the
+Frattini quotients of the Sylow subgroups of this Fitting subgroup.
+Indeed the Fitting subgroup is self-centralizing in $J$, and the
+kernel of the action of the automorphism group of a $p$-group on its
+Frattini quotient is a $p$-group \cite{Gorenstein}. For odd $p$ and
+$j\ge1$, putting $s=\floor{j/2}$ gives
+\begin{align}
+ v_2(|\GL_j(p)|)
+ &= j v_2(p-1)+s v_2(p+1)+v_2(s!)\notag\\
+ &\le \tfrac52 j\log_3 p-1. \label{eq:glodd}
+\end{align}
+The formula follows by factoring $p^k-1$ for $1\le k\le j$.
+For $j\ge2$ use $v_2(s!)\le s-1$. For $p=3$ the resulting bound
+is $j+3s-1$. For $p\equiv1\bmod4$ it is at most
+$j(\log p+1)-1$, and for $p\equiv3\bmod4$, $p\ge7$, at most
+$j(2+\tfrac12\log p)-1$. These give \eqref{eq:glodd}, with $j=1$
+immediate. Summing gives the claimed inequality for the contribution
+from $J$ if $J\ne1$.
+
+The quotient $H/J$ embeds in the automorphism group of its socle,
+a direct product of nonabelian simple groups. Indeed the socle has
+trivial centre, and a nontrivial centralizer would contain a minimal
+normal subgroup. For a simple factor $T$ with odd part $w$,
+\begin{equation}\label{eq:autval}
+ v_2(|\Aut T|)+1\le \tfrac52\log_3 w .
+\end{equation}
+For $z=\log w\ge10$, \eqref{eq:simple} bounds the left side by
+$z+2+\log z$. The inequality follows at $z=10$ and then by
+differentiation. For $w<1024$, \eqref{eq:simple} gives $|T|<1024^2$.
+The 22 groups in this range of odd parts give \eqref{eq:autval}
+by the integer test $3^{2(v_2(|\Aut T|)+1)}\le w^5$ in the appendix.
+For $k$ equal factors, permuting them costs $v_2(k!)\le k-1$.
+This gives the asserted bound for the nontrivial semisimple quotient
+as well. The odd orders used in both estimates multiply to a divisor
+of $u$, and at least one of the two groups is nontrivial.
+
+For $u<256$ put $L(v)=\sum_{p^j\parallel v}v_2(|\GL_j(p)|)$
+for odd $v$. If the socle of $H/J$ has at most one simple factor,
+$i$ is bounded by the maximum of $L(u)$ and
+$L(u/w)+v_2(|\Aut T|)$ over $w\mid u$. In the remaining case
+$u=225$ and the socle is $\mathfrak A_5^2$. Indeed $15$ and $21$
+are the two smallest odd parts on the list. Here $i\le7$, allowing
+also for interchanging the factors. Evaluating gives the table.
+It gives $u=9$ when $r=i=4$, $u\in\{17,21,25,27\}$ when $r=5$
+and $i\ge4$, and $u=81$ when $r=7$ and $i\ge8$.
+For $r=i=4$ the Fitting subgroup is elementary abelian of order nine
+by faithfulness. A Sylow $2$-subgroup of $\GL_2(3)$ contains an
+element of order four, so $d(S)\le3$.
+\end{proof}
+
+\begin{remark}
+The coefficient and the subtraction of one in the first assertion
+are attained together. Take the natural semidirect product of
+$\F_3^j$ by a Sylow $2$-subgroup of $\GL_j(3)$, with $j\ge2$ a power
+of two. A normal $2$-subgroup centralizes $\F_3^j$ and hence is trivial.
+The equality follows from \eqref{eq:glodd}.
+\end{remark}
+
+\subsection{Two bounds with a prescribed Sylow subgroup}
+
+For $c\in G$ of odd order let
+\[
+ \lambda(c)=\log |K:C_K(c)|.
+\]
+The next lemma counts isomorphism classes of groups $G$ for a
+\emph{fixed} quotient $H$, fixed $a$ and $u<2^r$. Write
+$\omega=\floor{53r/84}$, so $\Omega(u)\le\omega$.
+
+\begin{lemma}\label{lem:fixedP}
+For given $H$, the number of groups $G$ in \eqref{eq:setup} is at most
+\begin{equation}\label{eq:bulk}
+ A_a\,2^{ia+b^2+(r+2)b}.
+\end{equation}
+For those with $\lambda(c)<t$ for every odd-order $c\in G$,
+where $t$ is a positive integer, another bound is
+\begin{equation}\label{eq:small}
+ A_a\,2^{ia}\left((b+1)2^{2b(t-1)}\right)^{\omega}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Choose $P$ and an epimorphism $\pi:P\to S$, in at most
+$A_a 2^{ia}$ ways. This fixes $K=\ker\pi$, and also fixes the
+restriction to $S$ of the outer action $\psi:H\to\Out K$.
+The extension comparison in Section~\ref{sec:relations} shows that it
+suffices to count the remaining choices of $\psi$.
+
+For \eqref{eq:bulk}, the induced $H$-module $V$ has fixed restriction
+$V_S$ to $S$. It is a direct summand of $\Ind_S^H V_S$, since the index
+is odd. In fact the counit splits by summing $g\otimes g^{-1}v$ over
+coset representatives $g$. By Krull--Schmidt, a summand of dimension
+$d$ uses at most $d$ of at most $ud$ indecomposable summands. The
+number of isomorphism types is at most
+$\binom{ud+d}{d}\le(4\cdot 2^r)^d$, by the usual binomial bound
+$\binom nk\le(\mathrm e n/k)^k$. Choosing a basis costs at most
+$2^{d^2}$.
+
+The kernel $N$ of $\Out K\to\GL(V)$ is a $2$-group of order at most
+$2^{de}$, since the images of $d$ chosen generators under a lifting
+automorphism have prescribed cosets modulo $\Phi(K)$. There are at
+most $|N|$ lifts of a fixed linear action agreeing with $\psi$ on $S$.
+Indeed, filter $N$ by characteristic subgroups with elementary abelian
+factors. At a step with factor $M$, any two lifts differ by a
+$1$-cocycle in $M$ vanishing on $S$. It is a coboundary by injectivity
+of restriction on $H^1$, giving at most $|M|$ choices. Multiplying the
+bounds and using $d^2+de=db\le b^2$ proves \eqref{eq:bulk}.
+
+For \eqref{eq:small}, enlarge $S$ to $H$ by adjoining odd-order elements
+one at a time. This takes at most $\Omega(u)$ steps. Indeed the subgroup
+generated by $S$ and all odd-order elements has order divisible by
+every Sylow order, and every strict enlargement has odd index over the
+previous subgroup. Each odd-order element lifts to one of odd order,
+by taking a power of any lift. An automorphism of $K$ with fixed
+subgroup of index $2^j$ has at most $2^{2bj}$ possibilities. A chain
+of $j$ index-two steps specifies the subgroup in at most $2^{bj}$
+ways. At most $j$ further generators are needed, with at most $2^{bj}$
+lists of images. Summing for $0\le j<t$ with $j\le b$ proves the bound.
+\end{proof}
+
+\subsection{A bound with a prescribed core}
+
+We will also count from the other end, prescribing $K$ and $H$ and
+allowing $P$ to vary.
+
+\begin{lemma}\label{lem:actions}
+For given $K,H$ the number of extensions up to isomorphism is at most
+\begin{equation}\label{eq:action}
+ 2^{\,i(db-d^2/2)+(6/5)d\Omega(u)+bD(i)}.
+\end{equation}
+The coefficient $i$ of $db-d^2/2$ may be reduced to $\min(i,3)$
+for $r=4,5$ and to $\min(i,7)$ for $r=7$. If $H=C_p\rtimes C_{2^i}$ with $p$ an odd prime and $i\ge1$,
+one may replace both that coefficient and $D(i)$ by $1$.
+\end{lemma}
+
+\begin{proof}
+Write $A=\Out K$. The automorphism kernel used in Lemma~\ref{lem:fixedP}
+gives
+\[
+ |A|\le 2^{db},\qquad
+ |A|_2\le 2^{de+\binom d2}\le2^{db-d^2/2},\qquad
+ |A|_p\le|\GL_d(2)|_p\le 2^{6d/5}\quad (p\text{ odd}).
+\]
+For the last inequality let $f$ be the order of $2$ modulo $p$ and
+$q=\floor{d/f}$. By the valuation formula for $(2^f)^j-1$ the
+$p$-part is $((2^f-1)_p)^q(q!)_p$. When $f=2$ we have $p=3$ and
+$(3/2)\log 3<12/5$. Otherwise $f\ge3$, $p\ge5$, and
+$(\log p)/(p-1)<3/5\le f/5$.
+
+We count homomorphisms to $A$ up to conjugacy by proceeding up a
+composition series of $H$, as in \cite[Lemma 7.21]{GC}. Here is the
+step for $L\lhd L'$ with the homomorphism on $L$ fixed and image $I$.
+For a $p$-subgroup $U\le L'$ its action by conjugation on $I$ is
+prescribed whenever an extension exists. Let $M\le N_A(I)$ be the
+preimage of the group of these prescribed automorphisms of $I$.
+Then $M/C_A(I)$ is a $p$-group. We can conjugate the image of $U$
+into a fixed Sylow $p$-subgroup $D$ of $M$ by an element of $C_A(I)$,
+because $M=D C_A(I)$. This keeps the restriction to $L$ fixed.
+In particular, for a $p$-group factor $L'/L$ of generator rank $s$
+we may take $U$ Sylow in $L'$ and specify $s$ images in $D$.
+The cost is at most $|A|_p^s$.
+
+For a nonabelian simple factor choose a generating pair whose first
+element has odd prime order $p$, by \cite{GK}. Lift the first element
+to a $p$-element, using a Sylow subgroup of its cyclic preimage
+over $L$. The same argument on the cyclic subgroup generated by the
+lift bounds the number of choices by $|A|_p$. The other lift costs
+at most $|A|$. Since $db\le2(db-d^2/2)$ and $4$ divides the simple
+order, two factors of two and one odd factor pay for the pair.
+This proves the first two terms in \eqref{eq:action}. The last follows
+from \eqref{eq:restrict} with coefficients in $Z(K)$.
+
+For a normal odd subgroup with quotient a $2$-group we may use
+the whole quotient in a single step. This proves the refinement when
+$r=i=4$ and the cyclic case since then $h(S)=1$.
+
+We verify the remaining refinements. When $r=5$ and $i\ge4$
+the possible odd parts were listed in Lemma~\ref{lem:valuation}.
+For $17$ the complement is cyclic. For $21$ the solvable case
+would give $i\le2$ by $L(21)$. Otherwise $H$ lies between the
+simple group of order $168$ and its automorphism group of order
+$336$, since the simple factor uses the whole odd part. The simple
+step uses two units of the coefficient of $db-d^2/2$ and a quotient
+of order at most two uses at most one more.
+
+For $u=25,27$ the group $H$ is solvable. Write $F$ for its Fitting
+subgroup. If $|F|=u$, the group $S$ embeds in $\GL_2(5)$ or
+$\GL_3(3)$, respectively, by the argument of
+Lemma~\ref{lem:valuation}. At $i=4$ it cannot be elementary abelian,
+since commuting involutions are simultaneously diagonalizable.
+At $i=5$ it is a Sylow subgroup of the indicated linear group and
+contains an element of order eight, from multiplication in
+$\F_{25}$ or $\F_9$. In either case $d(S)\le3$.
+If $|F|<u$ then $i\ge4$ forces $F=C_3^2$ and
+$H/F=\GL_2(3)$ by faithfulness and the orders. This linear group
+has a normal quaternion subgroup of order eight with quotient
+$\mathfrak S_3$. Indeed the inverse image of the normal four-group
+in $\mathrm{PGL}_2(3)\simeq\mathfrak S_4$ lies in $\mathrm{SL}_2(3)$
+and has a unique involution and a noncyclic quotient. Taking that
+subgroup in one step costs two generators. The last quotient costs
+one more $2$-generator and an odd generator.
+
+Finally $r=7$ and $i\ge8$ force $u=81$ and an elementary abelian
+Fitting subgroup of order $81$. Then $S$ has index at most two in
+a Sylow $2$-subgroup of $\GL_4(3)$. At $i=9$ it contains an element
+of order eight, and at $i=8$ one of order at least four. In either
+case $d(S)\le7$, as required.
+\end{proof}
+
+\section{Counting cores with an odd-order automorphism}\label{sec:moving}
+
+For an automorphism $c$ of odd order of a group $K$ of order $2^b$
+write again $\lambda(c)=\log|K:C_K(c)|$. Put
+\[
+ A(d,x)=D(d-x)+x^2/4,\qquad
+ B(d,x)=\bigl(D(d)-D(d-x)\bigr)/2.
+\]
+
+\begin{proposition}\label{prop:moving}
+Let $1\le t\le b$ and $e=b-d$. The number of isomorphism classes
+of $2$-groups $K$ of order $2^b$ and rank $d$ admitting an odd-order
+automorphism $c$ with $\lambda(c)\ge t$ is at most $2^{N(b,d,t)}$,
+where
+\begin{align}
+ N(b,d,t)=\min\Bigl\{W_2(d,e),\;
+ d+2e+E(d,e)+\max_{x,y}
+  \bigl((e-y)A(d,x)+yB(d,x)\bigr)\Bigr\}. \label{eq:moving}
+\end{align}
+The maximum is over integers $2\le x\le d$, $0\le y\le e$ and
+$x+y\ge t$. An empty range gives no groups.
+\end{proposition}
+
+\begin{proof}
+The weight bound has already been shown. For the second bound we count
+pairs $(K,c)$ up to isomorphism. Put $V=K/\Phi(K)$ and
+$x=\dim[V,c]$. A nontrivial odd-order automorphism acts nontrivially on
+$V$, so $x\ge2$. Its action is semisimple and determined up to
+conjugacy by its characteristic polynomial. This gives at most $2^d$
+initial choices.
+
+Write $K_j=K/P_{j+1}(K)$ so that $K_1=V$, and put
+$e_j=\log|\Phi(K_j)|$. For $j\ge2$ use
+$R=e_2$ and
+\[
+ \Delta_j=R+\sigma(d,R)+\min(d,R)(e_j-R),\qquad \Delta_1=0.
+\]
+We claim that on $H^2(K_j,\F_2)$ the fixed space and its $c$-stable
+complement have dimensions at most
+\begin{equation}\label{eq:fixedmoved}
+ A(d,x)+\Delta_j,\qquad 2B(d,x)+\Delta_j,
+\end{equation}
+respectively. For $V$ this cohomology is $\Sym^2 V^*$. Over an algebraic
+closure, in addition to the $D(d-x)$ fixed products from the
+$1$-eigenspace, one can only use pairs of inverse nonidentity
+eigenvalues. Their total contribution is at most $x^2/4$, by summing
+the products of the two multiplicities in each pair. This proves both
+bounds for $j=1$.
+
+For $j\ge2$ inflation from $V$ has kernel of dimension $R$ by the
+five-term sequence, since
+\[
+ H^1(\Phi(K_j),\F_2)^{K_j}
+ \simeq \Hom(P_2(K)/P_3(K),\F_2)
+\]
+and $H^1(V,\F_2)\to H^1(K_j,\F_2)$ is an isomorphism.
+By Lemma~\ref{lem:relations} the cokernel has dimension at most
+$\Delta_j$. Taking fixed parts and complements is exact for the
+odd-order action, proving \eqref{eq:fixedmoved}.
+
+Suppose the next central layer $L=\ker(K_{j+1}\to K_j)$ has fixed and
+nonfixed dimensions $l_0,l_1$ under $c$, and write $l=l_0+l_1$.
+The injection $L^*\to H^2(K_j,\F_2)$ is equivariant. Its image fixes
+the extension up to a change of basis of $L$. Moreover all odd-order
+lifts of the given automorphism to this extension are conjugate in the
+kernel of the map on automorphisms. Indeed that kernel is a $2$-group,
+since $L\le\Phi(K_{j+1})$, and the cyclic groups of the lifts are
+complements over the given cyclic image. Apply Schur--Zassenhaus.
+The generators match because they have the same image.
+
+An invariant subspace splits into its fixed and nonfixed parts. The
+first is generated by $l_0$ vectors, the second by at most $l_1/2$
+vectors as a module for $\langle c\rangle$, since nontrivial simple
+modules have dimension at least two. By \eqref{eq:fixedmoved} the
+logarithm of the number of choices at this step is bounded by
+\[
+ l_0 A(d,x)+l_1 B(d,x)+l\Delta_j.
+\]
+Summing the errors $l\Delta_j$ after the first layer costs at most
+the left side of \eqref{eq:extra}. In fact separating a layer into
+unit increments only increases the sum of the linear terms in $e_j-R$.
+
+Finally, fixed points lift through invariant normal subgroups under
+coprime action \cite{Gorenstein}, so $\lambda(c)=x+\sum l_1$.
+Put $y=\sum l_1$. There are at most $2^e$ compositions of $e$ into
+layer sizes and at most $\prod(l+1)\le2^e$ splittings of these sizes.
+Including the initial $2^d$ choices proves the result, with the empty
+composition allowed when $e=0$.
+\end{proof}
+
+\begin{corollary}\label{cor:moving}
+If $t\ge b/18$ and $b\ge1$, then
+\begin{equation}\label{eq:analyticN}
+ N(b,d,t)\le \tfrac{57}{800}b^3+\tfrac38 b^2+2b.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+All terminating decimals in this proof denote exact rationals.
+Put $p=d/b$, $q=1-p$, $w=x/b$, $z=y/b$, and $\eta=1/18$.
+In \eqref{eq:moving} the linear terms in $A(d,x),B(d,x)$ cost at
+most $de/2\le b^2/8$ in total, and the quadratic correction in
+\eqref{eq:expense} costs at most $b^2/4$. The remaining cubic,
+divided by $b^3$, is bounded by $\beta(p)-L$, where
+\begin{align*}
+ \beta(p)&=\begin{cases}
+ pq^2/2,&p\le1/3,\\
+ qp^2/2+q^3/8,&p\ge1/3,
+ \end{cases}\\
+ L&=(q-z)w(p-3w/4)+z\bigl(p^2+(p-w)^2\bigr)/4 .
+\end{align*}
+Here $0\le w\le p$, $0\le z\le q$ and $w+z\ge\eta$.
+Set
+\[
+ U=p^2/36,\qquad V=p(11/12-p)/18.
+\]
+We claim that
+\begin{equation}\label{eq:loss}
+ L\ge U\quad(p\le1/3),\qquad L\ge\min(U,V)\quad(p\ge1/3).
+\end{equation}
+Since $L$ is affine in $z$, it suffices to check the endpoints.
+At $z=q$ we have $L\ge qp^2/4$, which is at least $U$ in the
+first range and at least $V$ in the second. At $z=0$ we have
+$w\ge\eta$. For $p\le1/3$ use $L\ge q\eta p/4\ge U$.
+For $p\ge1/3$ we have
+\[
+ L\ge q\eta(p-3\eta/4)\ge V,
+\]
+since $(w-\eta)(p-3(w+\eta)/4)\ge0$ and $2p\ge q$.
+
+At the remaining endpoint $z=\eta-w$, $0\le w\le\eta$, expansion gives
+\[
+ L=U+w\left[p(11/12-3p/2)+w(9p/4-3/4)+w(\eta-w)\right].
+\]
+If $p\le1/3$, the bracket is at least $p(1/6+3p/4)$ by $w\le p$.
+Otherwise $L\ge(1-18w)U+18wV$. This proves \eqref{eq:loss}.
+
+For ease of checking the last step, the three cubics to be bounded
+above by $57/800$ are listed here in powers of $s=p-p_0$.
+\[
+\begin{array}{ccl}
+\toprule
+ \text{Range}&p_0&\text{Expansion}\\\midrule
+ p\le1/3&1/3&\beta-U=23/324-s/54-19s^2/36+s^3/2\\
+ p\ge1/3&1/2&\beta-U=41/576+s/288-13s^2/144-5s^3/8\\
+ p\ge1/3&3/5&\beta-V=5/72+17s/1080-7s^2/36-5s^3/8\\
+\bottomrule
+\end{array}
+\]
+In the first row drop the cubic term and complete the square.
+In the other two rows do the same for $s\ge0$. For $s<0$ both
+expressions are at most their constant terms. Indeed in the second
+row $s\ge-1/6$ gives a remainder at most $s/288+s^2/72\le0$,
+and in the third $s\ge-4/15$ gives a remainder at most
+$17s/1080-s^2/36\le0$. This proves the corollary.
+\end{proof}
+
+\section{An arbitrary odd prime}\label{sec:prime}
+
+Let $u=p$ in \eqref{eq:setup}, with $p$ any odd prime. If the
+Sylow $p$-subgroup is normal, the action of $P$ on it factors
+through a cyclic $2$-group. The number of maps into that cyclic group
+is at most $|P|$, by decomposing the abelianization of $P$.
+If $P$ is normal, the actions of $C_p$ on $P$ can be taken up to
+conjugacy in $\Aut P$, hence with image in a fixed Sylow $p$-subgroup.
+The argument for Lemma~\ref{lem:actions} bounds its order by $2^{6a/5}$.
+Thus groups with either Sylow subgroup normal number at most
+\begin{equation}\label{eq:normal}
+ (2^a+2^{\ceil{6a/5}})A_a.
+\end{equation}
+
+If $i>0$, the quotient $H$ is solvable by Burnside's theorem and has
+$O_2(H)=1$. Its Fitting subgroup is $C_p$, so $H=C_p\rtimes S$ with
+$S$ cyclic of order $2^i$ acting faithfully. This determines $H$ up
+to isomorphism for given $p,i$. For $i=0$ we have $H=C_p$.
+In particular \eqref{eq:small} works with $\omega=1$ and $ia$
+replaced by $a$ for $i>0$, because the epimorphisms $P\to S$ number
+at most $2^a$. For $i=0$ its factor $2^{ia}$ is still one.
+
+Let $P(e)$ count the choices of a composition of $e$ into layer
+sizes and, in each layer, a nonnegative even dimension for the
+nonfixed part, at most the layer size. Thus
+\begin{equation}\label{eq:splits}
+ P(0)=1,\qquad P(e)=\sum_{l=1}^e(1+\floor{l/2})P(e-l)
+ \quad(e>0).
+\end{equation}
+In sums involving $b,d,x$ we take $e=b-d$ and $v=d-x$.
+
+\begin{proposition}\label{prop:prime}
+Put
+\begin{align}
+ D_0(d,x)&=\max\{D(v)+x^2/4+v+1,\ (D(d)-D(v))/2\},\notag\\
+ C(a)&=\sum_{b=2}^{a-1}\sum_{d=2}^b
+ \sum_{\substack{2\le x\le d\\2^{a-b}\mid x}}
+ P(e)\,2^{x-2+(v-1)_++v+\ceil{eD_0(d,x)}+E(d,e)} .
+ \label{eq:primecost}
+\end{align}
+For every odd prime $p$,
+\begin{equation}\label{eq:prime}
+ g(2^a p)\le (2^a+2^{\ceil{6a/5}})A_a+C(a).
+\end{equation}
+For $p\ge5$ one may replace $C(a)$ by $C_{\ge5}(a)$, defined by
+restricting the last sum to $x\ge4$ and replacing $D_0(d,x)$ by
+\[
+ D_5(d,x)=\max\{D(v)+\floor{x^2/8}+v+1,\ (D(d)-D(v))/3\}.
+\]
+\end{proposition}
+
+\begin{proof}
+It remains to consider the case in which neither Sylow subgroup is
+normal, so $i\ge1$. A lift $c$ of order $p$ of a generator of $C_p$
+acts nontrivially on $V=K/\Phi(K)$. Otherwise it centralizes $K$,
+making $\langle c\rangle$ characteristic in the normal direct product
+$K\times\langle c\rangle$.
+
+For any $\F_2 H$-module $M$ write $M=M_0\oplus M_1$ for its fixed
+and nonfixed parts under $C_p$. The restriction of $M_1$ to $S$
+is free, and the isomorphism class of $M_1$ as an $H$-module is
+determined by the characteristic polynomial of $c$ on it.
+Indeed over a splitting field, $S$ acts freely on the nontrivial
+$p$th roots, since $S$ acts faithfully on $C_p$. Choose a basis in
+one eigenspace of each orbit and transport it by $S$. This gives
+both assertions over the splitting field. They descend to $\F_2$
+by restriction of scalars from a finite splitting field and
+Krull--Schmidt, since extension followed by restriction gives a direct
+sum of copies of the original module.
+
+Take $M=V$ and write $x=\dim V_1\ge2$, $v=d-x$. The polynomial on
+$V_1$ is monic of degree $x$, has constant term one and takes value
+one at one. There are at most $2^{x-2}$ possibilities. The action on
+$V_0$ is determined by a partition of $v$ into Jordan block sizes for
+a generator of $S$, so there are at most $2^{(v-1)_+}$ choices.
+Since $H^2(H,V)=H^2(S,V_0)$ has dimension at most $v$, the number
+of initial extensions $G/\Phi(K)$ at fixed $d,x$ is at most
+$2^{\,x-2+(v-1)_++v}$.
+
+Now form the groups $G_j=G/P_{j+1}(K)$ successively from $G_1$.
+For a layer $L$ of dimension $l=l_0+l_1$ use the above splitting
+under $C_p$. Restrict the extension of $G_j$ by $L$ to $K_j\lhd G_j$.
+The resulting injection $L^*\to H^2(K_j,\F_2)$ is $H$-equivariant,
+where the action on cohomology is well defined since inner
+automorphisms act trivially. In particular the image subspace
+determines the module $L$ as well as the restriction class up to
+a compatible change of basis. For a given image identify $L^*$ with
+that subspace. The remaining choices are bounded by the size of
+the kernel of restriction from $H^2(G_j,L)$. By the spectral sequence
+its logarithm is at most
+\begin{equation}\label{eq:fiber}
+ \dim H^2(H,L)+\dim H^1(H,\Hom(V,L))\le (1+v)l_0.
+\end{equation}
+Indeed $K_j$ acts trivially on $L$, and cohomology of $H$ in
+positive degrees is computed on $S$ with the $C_p$-fixed coefficients.
+The module $\Hom(V_1,L_1)^{C_p}$ is a direct summand, by averaging,
+of a free $S$-module. Here a tensor product of a free module with
+any module under the diagonal action is free. Hence this summand
+contributes zero to $H^1$. The remaining coefficients are
+$\Hom(V_0,L_0)$, and for a cyclic group both $H^1$ and $H^2$ have
+dimension at most that of the coefficients.
+
+On $H^2(V,\F_2)$ the fixed dimension is at most $D(v)+x^2/4$.
+The nonfixed dimension is at most $D(d)-D(v)$ because all products
+of fixed linear forms are fixed. The invariant subspace count of
+Proposition~\ref{prop:moving} together with \eqref{eq:fiber} gives
+a logarithmic cost at most
+\[
+ l_0(D(v)+x^2/4+v+1)+l_1(D(d)-D(v))/2+l\Delta_j
+ \le l D_0(d,x)+l\Delta_j.
+\]
+The sum of $l\Delta_j$ costs at most $E(d,e)$. Since $M_1$ is
+free on restriction to $S$, both $x$ and every $l_1$ are multiples
+of $2^i=2^{a-b}$. Thus \eqref{eq:splits} accounts for all layer
+sizes and splittings. Summing gives \eqref{eq:prime}.
+
+For $p\ge5$, nontrivial irreducible $\F_2 C_p$-modules have
+dimension $\operatorname{ord}_p(2)\ge3$, so $l_1/3$ module
+generators suffice for the nonfixed part of the image. Moreover
+the multiplicities of the nonidentity eigenvalues of $c$ on $V$
+are constant under squaring and inversion. Inversion is realized by
+the involution of $S$. Each orbit of these two operations on the
+nonidentity $p$th roots has even size $h\ge4$, so $x\ge4$.
+An orbit of multiplicity $r$ contributes $hr^2/2\le(hr)^2/8$
+fixed products. Summing gives the improved bound
+$D(v)+\floor{x^2/8}$ on the fixed dimension. This proves the
+second assertion.
+\end{proof}
+
+Using the characteristic polynomial lets us treat all primes at
+once in the layer argument of \cite[Theorem 6.8]{GC}. We next refine
+the count at the largest $2$-part needed in Theorem~\ref{thm:wide}.
+
+\section{The prime comparison at adjacent powers of two}\label{sec:three}
+
+Take $a=m-1$ and $u=p$ with $p$ an odd prime.
+\subsection{A normal Sylow subgroup}
+First suppose $p=3$.
+For each Sylow $2$-subgroup $P$ of rank $d$ put
+\[
+ q_d=|\GL_d(2)|_3=3^{\sum_{j\ge0}\floor{d/(2\cdot3^j)}},
+ \qquad
+ b_d=\max\{2^d,\ 2^{d-1}+(q_d-1)/2\}.
+\]
+There are at most $b_d$ groups with this $P$ and a normal Sylow
+subgroup. If $3\nmid|\Aut P|$, only the actions $P\to C_2$ on the
+normal $C_3$ need be counted. Otherwise an automorphism of order
+three acts nontrivially on $\Hom(P,C_2)$ and fixes a subspace of
+codimension at least two. Orbit counting under this automorphism
+gives at most $(2^d+2\cdot2^{d-2})/3=2^{d-1}$ choices. The groups
+with normal $P$ and nontrivial action of $C_3$ require at most
+$(q_d-1)/2$ more. Indeed we need only count subgroups of order three
+in a Sylow $3$-subgroup of $\Aut P$, since either generator gives
+the same semidirect product. Thus a bound for this part of the count is
+\begin{equation}\label{eq:threenormal}
+ \sum_{d=1}^{m-1} b_d\,a(m-1,d),
+\end{equation}
+where $a(n,d)$ is as in Section~\ref{sec:rankmoment}.
+
+For $p\ge5$ put
+\[
+ Q_d=\max_{\substack{p\ge5\\p\ \mathrm{prime}}}
+       \frac{|\GL_d(2)|_p-1}{p-1}.
+\]
+The maximum can be found by factoring $2^j-1$ for $j\le d$.
+A nontrivial action of $C_p$ on a normal $P$ contributes at most
+$Q_d$ possibilities, again counting subgroups of order $p$.
+In the other direction the number of homomorphisms from $P$ into
+the Sylow $2$-subgroup of $\Aut C_p$ is at most $|P/P'|$.
+
+Here is how we apply the two versions of Lemma~\ref{lem:rankmoment}.
+Use $L=L_m$ and write $R(d)$ and $R(d,c)$ for the bounds $R_{m-1}$
+with $D_*=\Phi$ and $D_*(P)=P'$, respectively. Starting with
+$z=R(d)$, for $c=m-1,m-2,\ldots,d+1$ set
+$z_{d,c}=\min\{z,R(d,c)\}$ and subtract $z_{d,c}$ from $z$.
+Put $z_{d,d}=z$ at the end. The contribution of groups with either
+Sylow subgroup normal, divided by $A_m$, is at most
+\begin{equation}\label{eq:othernormal}
+ \frac{1}{L_m}\sum_{d=1}^{m-1}
+ \left(Q_d R(d)+\sum_{c=d}^{m-1}2^c z_{d,c}\right).
+\end{equation}
+Indeed the normalized counts, scaled by $L_m$, have total at most
+$R(d)$ for each $d$ and each is at most $R(d,c)$. Assigning the
+available total to the largest weights first maximizes the sum
+when the individual constraint at $c=d$ is dropped.
+
+\subsection{Neither Sylow subgroup normal}
+Suppose now that neither Sylow subgroup is normal. Then $H=C_p\rtimes C_{2^i}$ with $i\ge1$ and $b=m-1-i$.
+Choose $c$ of order $p$ in $G$. Its action on $K$ is nontrivial.
+The nonfixed dimension in each layer of $K$ is divisible by $2^i$
+as in Proposition~\ref{prop:prime}. Thus $\lambda(c)=2s$ for some
+$s\ge1$. We treat small and large $s$ separately.
+
+\subsection{Small index of the centralizer}
+We give the group-theoretic details of the small-index argument,
+following \cite[Lemma 6.5]{GC}.
+
+\begin{lemma}\label{lem:comm}
+Let $W=[K,c]$ and $J=C_W(c)$. Then $W\lhd G$,
+$W=[W,c]$, and
+\[
+ \log |J|\le s^2,\qquad \log |W|\le w_s:=2s+s^2,\qquad d(W)\le2s.
+\]
+\end{lemma}
+
+\begin{proof}
+The subgroup $W$ is normal in $K$, and $K=W C_K(c)$ by coprime
+action. Taking commutators with $c$ in this product gives $W=[W,c]$
+since $C_K(c)$ normalizes $[W,c]$. Let $N=N_G(\langle c\rangle)$.
+The Frattini argument in the inverse image of $C_p\lhd H$
+gives $G=KN=WN$. Now $N$ normalizes $W$ and
+$W\cap N=C_W(c)$, the latter because $[W,c]\le K$ and
+$K\cap\langle c\rangle=1$. Thus $|W:J|=2^{2s}$.
+
+Write $W_i=P_i(W)$ for the lower exponent-two series from
+Section~\ref{sec:relations}. On $U_i=W_i/W_{i+1}$ denote the
+nonfixed dimension by $x_i$ and the fixed dimension by $f_i$.
+Then $f_1=0$ by $W=[W,c]$, and
+\[
+ x=x_1=d(W),\qquad \sum_i x_i=2s,\qquad \sum_i f_i=\log|J|
+\]
+by lifting fixed points.
+
+For $i\ge2$ the fixed part of $U_i$ is contained in the image of the
+commutator map $U_{i-1}\otimes U_1\to U_i$. Here are details of the
+induction. Modulo $W_{i+1}$ the group $[W_{i-1},W]$ is central of
+exponent two. Thus commutation with a fixed element of $W_{i-1}$
+kills $\Phi(W)$ in this quotient, giving bilinearity. In $U_2$
+modulo brackets the square map from $U_1$ is linear and onto, so
+there is no further fixed part. For $i\ge3$ squaring from $U_{i-1}$
+to $U_i$ is linear, since $[W_{i-1},\Phi(W)]\le W_{i+1}$.
+Moreover the square of a previous bracket lies in the new bracket
+space. In fact, for $z\in W_{i-2}$, $y\in W$, the elements
+$[z,y]^2$ and $[z^2,y]$ agree modulo $[W_{i-1},W]$.
+Now use the induction hypothesis and exactness of taking fixed
+parts. This proves the assertion.
+
+The image of $N$ in $H$ is all of $H$, so some element of $N$
+inverts $c$. Hence over an algebraic closure inverse eigenvalues
+on each $U_i$ have equal multiplicities.
+In $U_2$ the bracket map factors through $\bigwedge^2 U_1$, giving
+$f_2\le x^2/4$. Subsequently $f_i\le x x_{i-1}/2$, by counting
+products of inverse eigenvalues in the tensor product. Indeed,
+if the common multiplicities for the various inverse pairs on $U_1$
+and $U_{i-1}$ are $a_j$ and $b_j$, then the latter count is
+$2\sum_j a_j b_j\le 2(\sum_j a_j)(\sum_j b_j)$. Hence
+\[
+ \log |J|\le x^2/4+x(2s-x)/2=s^2-(s-x/2)^2.
+\]
+The remaining assertions follow immediately.
+\end{proof}
+
+For $n=m-1-2s$ and upper bounds $U_j\ge A_j$ put
+\begin{align}
+ B_1(m)&=2^{2n+1}A_n,\label{eq:sone}\\
+ B_s(m)&=(1+s^2)U_{w_s}A_n\,
+ 2^{(2s w_s+s^2+1)n+2s w_s}\qquad(s\ge2).
+ \label{eq:sother}
+\end{align}
+
+\begin{lemma}\label{lem:smallthree}
+For each odd prime $p$, among the groups of order $2^{m-1}p$
+with neither Sylow subgroup normal, the number with $\lambda(c)=2s$
+is at most $B_s(m)$.
+\end{lemma}
+
+\begin{proof}
+Use $N$ as in Lemma~\ref{lem:comm}. Then
+$N=\langle c\rangle\rtimes L$ with $|L|=2^n$, and the action is a
+nontrivial map $\theta:L\to\Aut C_p$. Since the target is cyclic,
+we can choose $L,\theta$ in at most $2^n A_n$ ways, including all
+possible image orders $2^i$. It suffices to specify $W$, the automorphism induced
+by $c$, the action of $L$ on $W$, and the embedding $J\to L$.
+Indeed $J=W\cap N$ is a normal $2$-subgroup of $N$, hence lies in
+$L$. The product map $W\rtimes N\to G$ is onto and its kernel is the
+set of pairs $(j,j^{-1})$ using that embedding.
+
+There are at most $(1+s^2)U_{w_s}$ choices for $W$, by adjoining
+direct factors of order two for each possible order. Its automorphism
+group has order at most $2^{2s w_s}$ since $d(W)\le2s$.
+We need at most $n+1$ automorphisms and there are at most $2^{ns^2}$
+maps on a generating set of $J$. This proves \eqref{eq:sother}.
+
+For $s=1$ we have $d(W)=2$ and $|W|=4$ or $8$. The action on
+$W/\Phi(W)$ forces $p=3$, so $\theta$ maps onto $C_2$.
+The possibilities
+are $C_2^2$ and $Q_8$. In the second case $\Phi(W)$ has order two,
+and the three nonzero vectors modulo $\Phi(W)$ are permuted cyclically
+and have the same square. This square is nontrivial since otherwise
+$W$ would be elementary abelian. In $\Aut(C_2^2)\simeq\mathfrak S_3$
+and $\Aut(Q_8)\simeq\mathfrak S_4$ all elements of order three are
+conjugate, and in each case the normalizer of their subgroup is
+$\mathfrak S_3$. Given $\theta$, the image of $L$ in this normalizer
+has order two and is determined up to conjugacy by a power of $c$.
+There are at most $2^n$ embeddings of $J$ into $L$. Including the
+two choices of $W$ gives \eqref{eq:sone}.
+\end{proof}
+
+\subsection{Large index of the centralizer}\label{sec:largethree}
+We bound the contribution for $\lambda(c)\ge t$, where $t$ is a
+positive even integer. First we give a bound valid for all odd
+primes. Set $b_*=m-2$ and take
+\[
+ 2\le d\le b_*,\quad 2\le x\le d\ \text{even},\quad
+ e=b_*-d,\quad j=(t-x)_+\le e,\quad v=d-x.
+\]
+Put $A=D(v)+x^2/4+v+1$ and $B=(D(d)-D(v))/2$. An upper bound for
+the whole contribution is
+\begin{align}
+ &b_*^3\,2^{\max_{d,x} M(d,x)},\qquad\text{where}\label{eq:larges3}\\
+ M(d,x)={}&x-2+(v-1)_++v+E(d,e)+\ceil{\log P(e)}\notag\\
+          &+\ceil{\max\{eB,(e-j)A+jB\}}.\notag
+\end{align}
+Indeed, at the actual core exponent $b\le b_*$ set $e'=b-d$.
+In the argument of Proposition~\ref{prop:prime} the total
+nonfixed dimension $y$ in layers above $V$ satisfies $j\le y\le e'$.
+Bound their cost by maximizing $(e'-y)A+yB$ at the two endpoints.
+Replacing $e'$ by $e$ can only increase this maximum, $P(e')$ and
+$E(d,e')$. For the last assertion use \eqref{eq:extra} at the
+transition from $64$ to $65$. There are at most $b_*^3$ triples
+$b,d,x$, giving \eqref{eq:larges3}.
+
+For $11\le m\le26$ we need a more accurate version at $p=3$.
+Now $H=\mathfrak S_3$, $b=b_*=m-2$. Put
+\[
+ f=D(v)+x^2/4,\qquad z=(D(d)-f)/2.
+\]
+The fixed dimension on $H^2(V,\F_2)$ is exactly $f$ by the two
+equal nontrivial multiplicities. The complement is a vector space
+of dimension $z$ over $\F_4$ under the action of $c$.
+
+The nonfixed part of $V$ has just one module type for each $x$, by
+the argument for Proposition~\ref{prop:prime}. On the fixed part
+the number of Jordan blocks of size two for the involution determines
+the module. With $q$ such blocks the dimension of $H^2(H,V)$ is
+$v-2q$, since each block of size two is free over $\F_2[C_2]$.
+Thus the number of initial extensions is at most
+$\sum_{0\le q\le v/2}2^{v-2q}\le(4/3)2^v$.
+
+We give a recurrence for the remaining layers.
+Fix $d,x$. Let $R$ be the size in dimensions of the first
+layer above $V$ and $R_0$ its fixed dimension. Before this layer
+use $R=R_0=0$. Let $l$ be the dimension remaining to be added and
+$k$ the minimum nonfixed dimension still needed. Define
+\[
+ \Delta=R+\sigma(d,R)+\min(d,R)(e-l-R),\quad
+ f'=f-R_0+\Delta,\quad z'=z-(R-R_0)/2+\floor{\Delta/2}.
+\]
+The inflation kernel in the proof of \eqref{eq:fixedmoved} is
+isomorphic to the dual of the first layer. Consequently we can
+subtract $R_0$ and $(R-R_0)/2$ before adding the cokernel bounds.
+The nonfixed dimension here is measured over $\F_4$.
+
+Put $D_{R,R_0}(0,k)=1$ for $k=0$ and zero otherwise. For $l>0$ use
+\begin{align}
+ D_{R,R_0}(l,k)
+  =\sum_{0<p+2q\le l}
+  \gauss{f'}p2\gauss{z'}q4\,2^{p(v+1)}
+  D_{R',R'_0}(l-p-2q,(k-2q)_+) . \label{eq:dynamic}
+\end{align}
+The indices $p,q$ are nonnegative, and $(R',R'_0)$ is $(R,R_0)$
+if $R>0$ and $(p+2q,p)$ otherwise.
+Indeed, the next invariant subspace splits into a fixed part of
+dimension $p$ over $\F_2$ and a subspace of dimension $q$ over
+$\F_4$. We count all such choices, including those that may fail
+to be invariant under $H$. The power of two is the restriction
+cost \eqref{eq:fiber}. Our bound in place of \eqref{eq:larges3} is
+therefore
+\begin{equation}\label{eq:exactthree}
+ \sum_{d,x}\left\lceil \tfrac43\,2^v D_{0,0}(e,j)\right\rceil.
+\end{equation}
+
+\section{The odd parts nine and fifteen}\label{sec:four}
+
+We give two further estimates for the finite calculation. Throughout
+this section $a\ge8$. Write
+\[
+ M_a=(2^a+2^{\ceil{6a/5}})A_a+C(a)
+\]
+for the right side of \eqref{eq:prime}. For odd parts $9,15$
+together, groups having a nontrivial normal subgroup of odd order
+contribute at most
+\begin{equation}\label{eq:oddnormal}
+ 2^a(4M_a+A_a).
+\end{equation}
+In fact take a minimal normal subgroup of odd order. For $u=9$ it
+is $C_3$ or $C_3^2$. With kernel $C_3$ there are at most $2^a$
+actions and at most two extension classes up to scalars, by
+restriction to a Sylow subgroup of order three. For $C_3^2$ there
+are at most $2^a$ module types by Section~\ref{sec:remove}, and
+the extension splits. This gives $2^a(2M_a+A_a)$ at $9$.
+For $15$ the kernel is $C_3$ or $C_5$. The cyclic automorphism
+group is a $2$-group, so restriction to a Sylow $2$-subgroup
+gives at most $2^a$ actions, and the extension splits.
+
+\subsection{Solvable quotients}
+Suppose now that $G$ has no nontrivial normal subgroup of odd order
+and that $H$ is solvable. Then the Fitting subgroup $F$ of $H$ has
+order $u$. Indeed it is odd and self-centralizing. Order three or
+five is impossible since its automorphism group has order prime
+to the remaining odd prime. Thus $F$ is abelian and $H=F\rtimes S$.
+
+The action of $F$ on $V$ is faithful. Otherwise the inverse image
+in $G$ of its kernel is normal and is a direct product of $K$ with
+a nontrivial group of odd order. To see this, take a complement
+to $K$ in the inverse image and use that the kernel of
+$\Aut K\to\GL(V)$ is a $2$-group. The odd direct factor would be
+characteristic in the inverse image.
+
+Put $x=\dim[V,F]$, $v=d-x$ and $\delta=\min(i,3)$. Every nontrivial
+simple $\F_2 F$-module has even dimension, since the orders of two
+modulo $3,5,9,15$ are $2,4,6,4$, respectively. Also $x\ge4$
+by faithfulness. For later use define
+\begin{align}
+ I(d,x,i)&=vD(i)+3x/2+\delta\bigl(\tbinom v2+x(x-2)/4\bigr),\notag\\
+ J(d,x,i)&=\max\{D(v)+x^2/4+\delta v+D(i),\
+               (D(d)-D(v)+\delta x)/2\},\notag\\
+ L(a,i)&=\sum_{d=4}^{a-i}\ \sum_{\substack{4\le x\le d\\2\mid x}}
+  P(e)\,2^{I(d,x,i)+\ceil{eJ(d,x,i)}+E(d,e)},
+ \qquad e=a-i-d. \label{eq:solvable}
+\end{align}
+
+\begin{lemma}\label{lem:solvable}
+For each fixed solvable $H$ as above the count is at most $L(a,i)$.
+\end{lemma}
+
+\begin{proof}
+There are at most $(|F|-1)/2\le7$ nontrivial simple modules,
+by decomposing the regular module. A list of at most $x/2$ such
+modules with total dimension $x$ has at most $7^{x/2}\le2^{3x/2}$
+possibilities. Indeed the end of the list is determined by the
+running dimension, so the lists can be padded to length $x/2$.
+We may now fix matrices for the action of $F$.
+
+The action of $S$ has at most
+$|C_{\GL(V)}(F)|_2^\delta$ choices up to conjugacy by this centralizer.
+Use the Sylow argument of Lemma~\ref{lem:actions} in the normalizer
+of the image of $F$. In the chosen Sylow subgroup the image of each
+generator lies in a prescribed coset of the intersection with the
+centralizer. Also $d(S)\le\delta$ by Lemma~\ref{lem:valuation}.
+A nontrivial simple of dimension $f$ and multiplicity $k$ contributes
+a factor $\GL_k(2^f)$ to the centralizer, since $F$ is abelian.
+Hence
+\[
+ \log |C_{\GL(V)}(F)|_2=\tbinom v2+\sum f\tbinom k2
+ \le \tbinom v2+x(x-2)/4 .
+\]
+Here $\sum fk=x$ and $f\ge2$. The initial extension count contributes
+at most $vD(i)$ more to the logarithm by taking $F$-fixed points
+and applying \eqref{eq:restrict} to $S$. This proves the bound $I$.
+
+For subsequent layers use the proof of Proposition~\ref{prop:prime},
+splitting into fixed and nonfixed parts for $F$. The fixed dimension
+on $H^2(V,\F_2)$ is at most $D(v)+x^2/4$, by pairing inverse
+characters. The nonfixed dimension is at most $D(d)-D(v)$.
+For a layer $L=L_0\oplus L_1$ with respective dimensions $l_0,l_1$,
+the logarithm of the restriction kernel in \eqref{eq:fiber} is at most
+\[
+ l_0D(i)+\delta(vl_0+xl_1/2).
+\]
+Indeed, the $H^1$ term is computed on $S$ with coefficients
+$\Hom_F(V,L)$. A cocycle is determined by its values on generators,
+and the Hom space between the nonfixed parts has dimension at most
+$xl_1/2$ by the same multiplicity formula. Adding the invariant
+subspace cost gives at most $(l_0+l_1)(J(d,x,i)+\Delta_j)$ at
+the $j$th step. Sum as before, noting that all $l_1$ are even.
+\end{proof}
+
+It follows that an upper bound at $u=9$ alone is
+\begin{equation}\label{eq:nine}
+ 2^a(2M_a+A_a)+\sum_{i=0}^4 g(9\cdot 2^i)L(a,i).
+\end{equation}
+At $u=15$ use $2^{a+1}M_a$ for the first term, replace $9$ by
+$15$ in the sum and include the nonsolvable cases below.
+
+\subsection{Nonsolvable quotients}
+The list in Lemma~\ref{lem:valuation} shows that only $u=15$ is
+possible. The solvable radical is trivial, as it would be a normal
+$2$-subgroup. The quotient $H$ is $\mathfrak A_5$ or $\mathfrak S_5$
+according as $i=2$ or $3$.
+
+For every finite abelian $2$-group $M$ with $H$-action,
+\begin{equation}\label{eq:alt}
+ |H^2(H,M)|\le |M|^{h_i},\qquad h_2=1,\quad h_3=3 .
+\end{equation}
+It suffices to take elementary abelian $M$ by filtering by powers
+of two. Restrict to the point stabilizer of odd index. For
+$\mathfrak A_4$ and degrees one and two the cohomology dimension
+is at most $\dim M$. In fact, filter $M$ by powers of the augmentation
+ideal of the normal four-group $U$, so that $U$ acts trivially on the
+factors. For such a factor $M'$ the cohomology in degree $j$ is
+$(H^j(U,\F_2)\otimes M')^{C_3}$. As $C_3$-modules, $H^1(U,\F_2)$
+is the nontrivial two-dimensional simple and $H^2(U,\F_2)$ is its
+symmetric square, the regular module. Both are summands of the regular
+module, which after tensoring has fixed dimension $\dim M'$.
+For $\mathfrak S_4$ apply the spectral sequence over its normal
+$\mathfrak A_4$. The three terms of total degree two contribute
+at most $\dim M$ each, proving \eqref{eq:alt}.
+
+In counting the outer actions, those trivial on $\mathfrak A_5$
+cost at most $2^{(i-2)\binom b2}$ by the Sylow argument in
+Lemma~\ref{lem:actions}. Otherwise a $5$-cycle acts nontrivially.
+An automorphism of order five lifting its image in $\Out K$ exists
+since $\mathrm{Inn}\,K$ is a $2$-group. It moves at least four
+dimensions on $V$. Thus Proposition~\ref{prop:moving} applies with
+$t=4$. Both $\mathfrak A_5$ and $\mathfrak S_5$ are generated by
+$(1\,2\,3\,4\,5)$ and one more element, for instance $(1\,2)(3\,4)$
+and $(1\,2)$ respectively. Conjugate the first image into a fixed
+Sylow $5$-subgroup and allow any second image.
+
+Consequently at each $i=2,3$ the nonsolvable contribution is at most
+\begin{align}
+ 2^{h_i b}\left(
+ 2^{(i-2)\binom b2}A_b+
+ \sum_{d=4}^b \min\{V(b,d),2^{\ceil{N(b,d,4)}}\}\,
+ |\GL_d(2)|_5\,|\GL_d(2)|\,2^{d(b-d)}
+ \right),\qquad b=a-i . \label{eq:nonsolvable}
+\end{align}
+Here $V(b,d)$ denotes the rank bound of Section~\ref{sec:rankmoment}.
+For $a\le61$ in the calculation,
+$|\GL_d(2)|_5=5^{\floor{d/4}+\floor{d/20}}$.
+
+\section{Comparing the intervals}\label{sec:compare}
+
+For an odd prime $p$ put $h=m+1$ and define
+\begin{align}
+ I_h(p)={}&g(p\cdot2^{h-2})+g(5\cdot2^{h-3})+g(7\cdot2^{h-3})
+ \notag\\
+ &+\sum_{r=4}^h\ \sum_{\substack{2^{r-1}<u<2^r\\u\ {\rm odd}}}
+                 g(2^{h-r}u).\label{eq:interval}
+\end{align}
+Thus $I_h(3)$ counts the open interval between $2^{h-1}$ and $2^h$.
+Other values of $p$ replace a single summand. Even if a term is
+repeated, it is counted with its multiplicity. We will show that for
+every $m\ge11$ and every such $p$,
+\begin{equation}\label{eq:targetinterval}
+ 2A_{m-1}< 2^{-m^2/20} A_m,\qquad
+ 2A_{m-1}+I_{m+1}(p)<2^{-m^2/50} A_m .
+\end{equation}
+These inequalities are designed for the induction
+\begin{equation}\label{eq:induction}
+ T_{m-1}<A_{m-1}
+ \ \Longrightarrow\
+ S_m=A_{m-1}+T_{m-1}<2A_{m-1},\qquad
+ T_m(p)=S_m+I_{m+1}(p).
+\end{equation}
+
+\subsection{Uniform estimates for a fixed odd-part range}\label{sec:budget}
+Put $q_m=\ceil{m^2/50}$. For each $2\le r\le h$ the corresponding
+order has the form $2^a u$ where $a=h-r$. At $r=2,3$ all odd
+parts are primes, with no size condition needed. Use the allowance
+\begin{equation}\label{eq:charge}
+ 2^{-C} A_m,\qquad C=q_m+r+2\ceil{\log h}.
+\end{equation}
+We aim to give this upper bound separately for each summand, each
+$i$ in \eqref{eq:setup} and each of two parts of the count. There
+are $2^{r-2}$ summands for $r$, and at most $a+1\le h$ values of
+$i$. Thus the total allowance for one $r$ is at most
+$2^{-q_m-1}A_m/h$. When the tests below apply for every $r$,
+\begin{equation}\label{eq:allowance}
+ I_{m+1}(p)<2^{-q_m-1}A_m.
+\end{equation}
+Then $\Gamma_1\ge q_m+2$ suffices to complete the second inequality
+of \eqref{eq:targetinterval}.
+
+We give the tests explicitly. Let $\ell$ be a lower bound on
+$\log A_m$ and $\Gamma_j$ one on $\log(A_m/A_{m-j})$. For $r\ge4$
+the single comparison
+\begin{equation}\label{eq:testbroad}
+ B_{\rm ord}(r,a)+C\le\ell
+\end{equation}
+suffices for the entire order. Otherwise use Lemma~\ref{lem:valuation}
+to bound $i$, put $b=a-i$, and take an upper bound $Y$ on the logarithm
+of the number of possible quotients $H$. We may use
+$Y=B_{\rm ord}(r,i)$ or a bound from the individual orders
+$2^i u$. For $r\ge4$ the next test, by \eqref{eq:bulk}, is
+\begin{equation}\label{eq:testbulk}
+ Y+ia+b^2+(r+2)b+C\le\Gamma_{m-a}.
+\end{equation}
+
+If necessary use a positive integer $t$ and separate the groups
+according as all the indices $\lambda(c)$ are below $t$ or some
+$\lambda(c)$ is at least $t$. The two sufficient inequalities are
+\begin{align}
+ Y+ia+\omega\bigl(2b(t-1)+\log(b+1)\bigr)+C
+       &\le\Gamma_{m-a}, \label{eq:testsmall}\\
+ Y+bD(i)+\log b+C+
+ \max_{2\le d\le b}
+ \left\{N(b,d,t)+i'(db-d^2/2)+\tfrac65d\omega\right\}
+       &\le\ell. \label{eq:testlarge}
+\end{align}
+For $r\ge4$ use $\omega=\floor{53r/84}$ and let $i'$ be the
+coefficient permitted by Lemma~\ref{lem:actions}. The first test
+uses \eqref{eq:small}. For the second count the possible cores by
+Proposition~\ref{prop:moving}, and then apply Lemma~\ref{lem:actions}
+and sum over ranks. This explains the term $\log b$.
+
+At $r=5$ one may replace $t-1$ by $t-2$ in \eqref{eq:testsmall}
+when $t$ is even. In fact $\omega=3$. For $u=27$ every odd-order
+automorphism arising here has even $\lambda$, since the nontrivial
+simple modules for a cyclic $3$-group in characteristic two have even
+dimension. For the other odd parts $\Omega(u)\le2$, and
+$2(t-1)\le3(t-2)$ for $t\ge4$. For $t=2$ use that a nontrivial
+odd-order automorphism moves at least two dimensions on $V$.
+
+For $r=2,3$ use just \eqref{eq:testsmall}--\eqref{eq:testlarge},
+with $\omega=1$ and $Y=0$. Use $i=0$ for the case $K=P$, and
+the numerical parameters $i=i'=1$, $b=a-1$ to bound \emph{each}
+positive valuation. There is at most one quotient for each
+valuation by Section~\ref{sec:prime}. The map $P\to S$ costs at
+most $2^a$ for cyclic $S$, and the cyclic case of
+Lemma~\ref{lem:actions} applies. A core of order $2^{b'}$ with
+$b'<b$ can be counted at $b$ by adjoining $b-b'$ direct factors
+$C_2$. This injects classes at rank $d'$ into classes at rank
+$d=d'+b-b'$ and preserves the existence of an automorphism with
+$\lambda(c)\ge t$. All the action and cohomology costs increase
+weakly under this change. The number of valuations is still at
+most $h$.
+
+\subsection{The infinite range}\label{sec:tail}
+
+We prove \eqref{eq:targetinterval} for $m\ge1024$ without any search.
+In the estimates that follow we use $\ell=Q(m)$, $h=m+1$, and
+$\log h\le0.01m$. First, for $1\le j\le m/8$,
+\begin{equation}\label{eq:tailratio}
+ \log(A_m/A_{m-j})\ge0.14\,j m^2 .
+\end{equation}
+Indeed take $k=\ceil{m/5}$ in \eqref{eq:harmonic}.
+Since $m-k\le0.8m$ and $k\le0.202m$, we have
+\[
+ Q(m)-U_*(m-k)
+ \ge (2/27-0.08\cdot0.8^3)m^3
+ -(4/9+0.08)m^2-2\log m\ge0.032m^3.
+\]
+The harmonic sum is at most $1+\ln(k-1)\le\log m$.
+This gives \eqref{eq:tailratio} and the first comparison in
+\eqref{eq:targetinterval}, as well as $\Gamma_1\ge q_m+2$ for
+this choice of ratio bound.
+
+If $r\ge h/8$, then
+\[
+ a^3/12+r^3/20\le0.056 h^3
+\]
+by convexity and evaluation at the endpoints. From
+\eqref{eq:weightmax} and \eqref{eq:broad},
+\[
+ B_{\rm ord}(r,a)
+ \le0.056 h^3+0.45 h^2+2h+h\log h+(h^2/11)\log h.
+\]
+Adding $C\le0.022m^2$ gives less than $0.06m^3<Q(m)$, as required
+in \eqref{eq:testbroad}.
+
+Suppose $9\le r<h/8$. Here $m-a=r-1<m/8$.
+Using $i\le1.6r$ in \eqref{eq:broad} gives
+\begin{equation}\label{eq:Y}
+ Y\le 0.4r^3+(1.65+0.615\log(i+r))r^2+
+             (5+0.631\log(i+r))r
+ \le0.009r m^2.
+\end{equation}
+For the last inequality substitute $r<h/8$ and
+$\log(i+r)\le0.01m$ after dividing by $rm^2$.
+Since $ia+b^2+(r+2)b\le h(h+2)\le1.004m^2$, the cost in
+\eqref{eq:testbulk} is at most $(1.026+0.009r)m^2$.
+This is below $0.14(r-1)m^2$ for $r\ge9$.
+
+It remains to treat $2\le r\le8$. Here $i\le11$, $Y\le700$ by the
+first bound in \eqref{eq:Y}, $\omega\le\min(5,r-1)$,
+$C\le0.021m^2$, and $b\ge m-18\ge1006$. Use $t=\ceil{b/18}$.
+The left side of \eqref{eq:testsmall} is at most
+\[
+ 700+1.6rm+(r-1)(m^2/9+0.01m)+0.021m^2
+ <0.14(r-1)m^2.
+\]
+For \eqref{eq:testlarge} set $j=m-b=r-1+i$. Expanding gives
+\[
+ Q(m)\ge(2/27)b^3+(2j/9-4/9)b^2-b-3.
+\]
+By Corollary~\ref{cor:moving} we can use $(57/800)b^3+3b^2/8+2b$
+for $N(b,d,t)$. Also $db-d^2/2\le b^2/2$ and
+$i/2-2j/9=(5i-4r+4)/18\le29/18$, since $i\le1.6r-1$ and
+$i\le11$. Using $D(i)\le66$ and $C\le0.022b^2$, it suffices that
+\[
+ (2/27-57/800)b>
+ 3/8+4/9+29/18+0.022+76/b+703/b^2 .
+\]
+This holds at $1006$ and improves thereafter. This proves all the
+comparisons in the infinite range.
+
+\section{The finite comparisons and conclusion}\label{sec:finite}
+
+We give the recurrences and ranges for the finite part of the proof.
+The inputs are small group counts, orbit and rank data for $2$-groups,
+and a table of orders and automorphism orders of simple groups.
+Appendix~\ref{sec:certificate} lists their sources and the rounding
+rules.
+
+\subsection{Individual orders}\label{sec:rec}
+For odd $u$ write $D_a(u,d)$ for an upper bound at order $2^a u$
+with Sylow $2$-subgroup of generator rank $d$. It is zero for
+infeasible ranks, including rank zero when $a>0$. Write
+$D_a(u)=\sum_d D_a(u,d)$.
+For orders at most $2000$ we use the census value at each feasible
+rank. For $u=1$ beyond the census use $U(a,d)$.
+At odd prime powers $p^k$ beyond the census sum over generator ranks
+$j$ of the $p$-group. The pure rank bound is one for $j=1,k$.
+Otherwise multiply the preceding bound at rank $j$ and order $p^{k-1}$
+by
+\[
+ \frac{p^{D(j)+j(k-1-j)}-1}{p-1}
+\]
+as in Section~\ref{sec:pure}, using the census total as an upper
+bound whenever the recursion reaches its range. At $3^7$ and $3^9$
+we use the known counts, and at $3^8$ we use $g(3^9)$ as an upper
+bound by taking a direct product with $C_3$.
+
+At all remaining orders sum the following terms from
+Section~\ref{sec:remove}. The subscript $a$ and argument $u$ always
+refer to the order before removing the indicated subgroup.
+\begin{enumerate}
+\item For $p^k\parallel u$ and $1\le t\le k$ include
+\[
+ M\left(1+\frac{p^{tD(k-t)}-1}{p-1}\right)D_a(u/p^t,d),\qquad
+ M=\begin{cases}2^d,&(p,t)=(3,1),\\2^a u/p^k,&\text{otherwise}.\end{cases}
+\]
+Use \eqref{eq:basic} and \eqref{eq:restrict}. Scalar automorphisms
+of the kernel commute with the action and identify nonzero multiples
+of an extension class.
+\item For $1\le t\le a$ and $0\le s\le\min(d,t)$ with
+$j=d-s\le a-t$ include
+\[
+ M\gauss ts2\,2^{(t-s)(D(j)+\sigma(j,a-t-j))}
+ D_{a-t}(u,j),\qquad
+ M=\begin{cases}1,&t=1,\\\floor{(u-1)/t},&t>1.\end{cases}
+\]
+\item For the simple factors it suffices to try every
+$o=2^l v$ with $v\mid u$ having at least two distinct primes,
+$4\le2^l<v$, and each $k$ with $o^k\mid2^a u$.
+Put $a'=a-kl$, $u'=u/v^k$. For each feasible rank $j$ with
+$d-kl\le j\le d$ include
+\[
+ 2\left(\floor{\log o}^{\,k} k!\right)^{j+\Omega(u')}
+ D_{a'}(u',j).
+\]
+The factor two allows the two possible simple types. The rank
+restriction follows from monotonicity of rank and Frattini order
+on passage to a quotient.
+\end{enumerate}
+
+We take the minimum with the following further upper bounds when
+applicable.
+
+\begin{enumerate}
+\item For $u$ prime use Proposition~\ref{prop:prime} with $A_a$
+in \eqref{eq:normal} replaced by $\min\{U(a,d),U_a\}$, since the
+Sylow $2$-subgroup there has rank $d$. For $u=9$ and $8\le a\le10$
+use \eqref{eq:nine} with the same census $A_a$ at every rank.
+
+\item Let $u=3^k$ and $a=1$ or $2$. Write $l_k=v_2(|\GL_k(3)|)$.
+For a normal Sylow $3$-subgroup there are at most
+$2^{a l_k}D_0(3^k)$ groups at fixed $d$. Indeed at orders two and
+four the rank determines the Sylow $2$-subgroup, and the action is
+specified up to conjugacy by at most $a$ images in a Sylow
+$2$-subgroup of the automorphism group.
+If the Sylow $3$-subgroup is not normal, $a=2$ and the action on
+its cosets has image $\mathfrak A_4$, since the kernel is strictly
+smaller than the Sylow subgroup and the image order divides $12$.
+The kernel $K'$ has order $3^{k-1}$. Use the generating pair
+$(1\,2)(3\,4),(1\,2\,3)$ for $\mathfrak A_4$. The first image in
+$\Out K'$ costs at most $2^{l_{k-1}}$ up to conjugacy and the next
+at most $3^{(k-1)^2}$. Except for the elementary abelian $K'$,
+the latter cost is at most $3^{(k-1)(k-2)}$, since we can specify an
+automorphism by the images of at most $k-2$ generators.
+By restriction to a cyclic subgroup of order three, the cohomology
+cost is at most $3^{k-1}$. Thus for $a=2$ add
+\[
+ 2^{l_{k-1}}3^{k-1}
+ \left(3^{(k-1)^2}+\bigl(D_0(3^{k-1})-1\bigr)3^{(k-1)(k-2)}\right)
+\]
+to the normal case before taking the minimum.
+
+\item For $d=a$ and $1<u<32$, the Sylow group $P$ is elementary
+abelian. Thus $K$ is elementary abelian, $S$ acts trivially on it
+and the extension splits over $S$, hence over $H$ by restriction.
+Its module factors through the odd-order quotient
+$H/\langle S^H\rangle$ of size at most $u$. There are at most $u$
+simple modules. By semisimplicity we need only choose multiplicities
+for the nontrivial simples with sum at most $a-i$, since the trivial
+summands fill the remaining dimension. This gives the bound
+\begin{equation}\label{eq:elementary}
+ \sum_i g(2^i u)\binom{u+a-i-1}{a-i},
+\end{equation}
+where $0\le i\le a$ is bounded by Lemma~\ref{lem:valuation}.
+\end{enumerate}
+
+\subsection{Ratios in the finite range}
+For $m\le88$ take $L=L_m$ in Lemma~\ref{lem:ratio}. Start with
+$U_b=A_b$ for $0\le b\le10$, and for $b>10$ take
+\[
+ U_b=\min\left\{\sum_{d=1}^b U(b,d),\;2^{D(b-1)} U_{b-1}\right\}.
+\]
+The second bound follows by removing one central involution and
+using \eqref{eq:basic}. In \eqref{eq:mu} bound the sum by the number
+of summands times the largest upper bound in \eqref{eq:gauss}.
+For $m>88$ use $\log L=Q(m)$, $\log U_b=U_*(b)$ for $b\ge1$
+and $M_k=2^{km}$. The transition at $88$ is just a choice of
+computational convenience.
+
+\subsection{The first exponents}
+The census gives the assertions for $S_m$ through $m=10$ and for
+$T_m$ through $m=9$. In particular $(S_0,A_0)=(0,1)$,
+$(S_1,A_1)=(1,1)$ and $(S_2,S_3)=(3,9)$. Summing the census
+through order $2000$ and using $D_a(u)$ at the last $47$ orders
+gives
+\[
+ T_{10}\le455\,165\,915,\qquad A_{10}=49\,487\,367\,289 .
+\]
+This suffices for \eqref{eq:wide} at $m=10$ and starts the induction.
+A separate check of $S_{11}<A_{11}$ using the exact sum was
+reported in \cite{Day}.
+
+To allow an arbitrary odd prime in $T_m(p)$ we first determine
+some exact maxima. For $P$ of order $2^a$ write $B_P=P/P'$ and let
+$N_a$ be the sum over isomorphism classes of $P$ of the number of
+$\Aut P$-orbits on $B_P$. We claim that
+\begin{equation}\label{eq:maxima}
+\begin{array}{c|rrrrrrrr}
+ a&0&1&2&3&4&5&6&7\\\hline
+ \max_{p\ \mathrm{odd\ prime}}g(2^a p)=N_a
+ &1&2&5&15&54&247&1684&21820
+\end{array}
+\end{equation}
+The entries for $N_a$ are evaluated with GAP as described in
+Appendix~\ref{sec:certificate}.
+
+Indeed, with a normal Sylow $p$-subgroup the isomorphism classes
+for given $P$ correspond to $\Aut P$-orbits on
+$\Hom(B_P,C_{(p-1)_2})$. This follows by conjugacy of complements
+and commutativity of $\Aut C_p$. The character group
+$\Hom(B_P,C_{2^a})$ has the same number of orbits as $B_P$.
+An automorphism $\alpha$ fixes as many characters as the order of
+the cokernel of $\alpha-1$ on $B_P$, which equals the size of its
+kernel. Apply the orbit-counting lemma. A smaller cyclic target
+restricts the count to an invariant subset. Thus the total in the
+normal case is at most $N_a$, with equality if $2^a\mid p-1$.
+In particular $p=257$ realizes this number for every $a$ in the table.
+
+If a Sylow $p$-subgroup is not normal, the number of its conjugates
+is $2^j>1$, so $p\mid 2^j-1$ for some $j\le a$. For $a\le6$ all
+the resulting orders are at most $1984$, and their census counts are
+at most $N_a$. At $a=7$ only $31$ and $127$ require a separate
+argument. The multiplicative orders of $2$ are $5$ and $7$.
+If neither Sylow subgroup were normal, the nonfixed dimension $x$
+in Proposition~\ref{prop:prime} would be an even multiple of the
+corresponding odd degree, impossible for $x\le6$.
+For normal $P$ each prime contributes at most one nontrivial action
+up to isomorphism for each $P$, since $|\GL_7(2)|_p=p$, and the
+rank must be at least five. There are $179$ such $P$.
+On the other hand $(p-1)_2=2$, so the normal Sylow $p$ case
+loses at least one orbit for each $P$ whose abelianization has
+exponent greater than two. There are $949$ such $P$, giving
+$N_7-949+179<N_7$. This proves \eqref{eq:maxima}. In particular
+$g(32\cdot97)=247$, since $32\mid96$ and $97$ exceeds $2^5$.
+
+At $a=8$ use the census for $p=3,5,7$. For larger primes the only
+ones dividing $|\GL_8(2)|$ are $17,31,127$, of degrees $8,5,7$.
+Again at least one Sylow subgroup is normal, since
+$x$ would be even, divisible by the degree and at most $7$.
+Each of these primes occurs only once in $|\GL_8(2)|$.
+Thus for $p\ge11$ we can bound the count by
+\[
+ A_8+\sum_{|P|=256}|B_P|=A_8+1\,540\,836,
+\]
+where the sum runs over isomorphism classes. At $a=9$ we use the
+census for $p=3$ and $(2^9+Q_9)A_9+C_{\ge5}(9)$ for $p\ge5$,
+by the normal subgroup count and Proposition~\ref{prop:prime}.
+The resulting bounds are
+\begin{equation}\label{eq:initial}
+ T_8(p)\le38\,363,\qquad T_9(p)\le1\,772\,372,\qquad
+ T_{10}(p)\le6\,349\,386\,002.
+\end{equation}
+These give the claimed comparisons at $m=8,9,10$ by raising to
+integer powers.
+
+\subsection{The first comparison through exponent 1023}
+For $11\le m\le30$ use Lemma~\ref{lem:rankmoment} with $L=L_m$.
+Take $V(n,d)$ to be the minimum of $U(n,d)$, $U_n$ and all
+applicable bounds \eqref{eq:eone} and \eqref{eq:addrank}. Use
+\eqref{eq:ranklast} for $j\le\min(e,5)$ in both versions of the
+lemma. Use the notation $R(d)$, $R(d,c)$ of Section~\ref{sec:three}
+and set
+\begin{equation}\label{eq:previous}
+ Z_m=\frac{2}{L_m}\sum_{d=1}^{m-1} R(d)\ge
+          \frac{2A_{m-1}}{A_m}.
+\end{equation}
+The calculation gives $Z_m<2^{-m^2/20}$ in this range.
+For $31\le m\le1023$ the ratio calculation gives
+$\Gamma_1>1+m^2/20$, so we may use $Z_m=2^{1-\Gamma_1}$
+instead. This proves the first comparison in \eqref{eq:targetinterval}.
+
+\subsection{The second comparison from exponent 11 through 191}
+Divide by $A_m$ and start with $Z_m$. We describe the additional
+terms for $I_{m+1}(p)$. Whenever a bound contains $A_{m-j}$ we
+use $2^{-\Gamma_j}$ for $A_{m-j}/A_m$. For the other terms we may
+divide by $L_m$ or use a lower bound $\ell$ on $\log A_m$.
+
+\begin{enumerate}
+\item For $r=2$ and $m\le30$ we use two bounds and take the greater.
+At $p\ge5$ use \eqref{eq:othernormal} plus $C_{\ge5}(m-1)/L_m$.
+At $p=3$ use \eqref{eq:threenormal} with
+$a(m-1,d)/A_m\le R(d)/L_m$, plus the count below for the case
+with neither Sylow subgroup normal. From $m=31$ on, for all odd
+primes use \eqref{eq:normal} plus that count.
+
+For the case with neither Sylow subgroup normal take
+\[
+\begin{array}{c|rrrr}
+ m&11\text{--}59&60\text{--}109&110\text{--}165&166\text{--}191\\\hline
+ t&4&6&8&10
+\end{array}
+\]
+Use $B_s(m)$ for $1\le s<t/2$ and
+\eqref{eq:exactthree} or \eqref{eq:larges3} for $\lambda(c)\ge t$,
+switching to the latter at $m=27$.
+
+\item For $65\le m\le191$ apply Section~\ref{sec:budget} to all
+$r\ge3$, reserving $2^{-q_m-1}$ in total. This finishes the
+interval in this range.
+
+\item For $11\le m\le64$ take twice the bound of
+Proposition~\ref{prop:prime} at $a=m-2$ for $r=3$ if $m\le44$.
+For $r=4$ use the proposition twice at $a=m-3$, together with
+Section~\ref{sec:four} for $9$ and $15$.
+Use Section~\ref{sec:budget} for $r=3$ if $m\ge45$, and for $r=5$
+if $m\ge41$, reserving $2^{-q_m-1}/(m+1)$ for each such $r$.
+
+\item For all remaining $r$ ($r\ge5$ through $m=40$ and $r\ge6$
+from $m=41$ to $64$) split the odd part as $3^b z$ as in
+Section~\ref{sec:bins}. Take $V=\floor{(2^r-1)/3^b}$ and let $Z$
+be the rounded upper bound in \eqref{eq:bins} with $m+1$ in place
+of $m$. If
+\[
+ V2^{Z+q_m+12}\le L_m
+\]
+use $V2^Z$ for this entire subsum before division by $L_m$.
+Otherwise sum $D_{m+1-r}(3^b z)$ over the integers $z\le V$
+coprime to $6$ with $3^b z>2^{r-1}$. Either rule is an upper bound.
+The cutoff controls the amount of computation.
+\end{enumerate}
+
+The table gives upper bounds for the maximum of the resulting sum
+after multiplication by $2^{m^2/50}$ in each range.
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Range of $m$ & Upper bound\\\midrule
+$11$--$15$ & $0.9583$\\
+$16$--$30$ & $0.5185$\\
+$31$--$40$ & $0.1745$\\
+$41$--$64$ & $0.0202$\\
+$65$--$191$ & $0.5001$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here the last row includes the full allowance for $r\ge3$.
+
+For example, at $m=15$ the scaling factor is $2^{9/2}$. The separate
+bounds after scaling, rounded up in units of $10^{-4}$, are
+\[
+\begin{array}{c|rrrrrr}
+ & Z_{15} & r=2,\ p=3 & r=2,\ p\ge5 & r=3 & r=4 & r\ge5\\\hline
+ \text{Bound} &58&4612&8917&21&1&588
+\end{array}
+\]
+Taking the larger of the two prime bounds gives a sum of $9585$
+in these units. Rounding only after summation gives $9583$.
+
+\subsection{The second comparison from exponent 192 through 1023}
+The calculation checks $\Gamma_1\ge q_m+2$ and applies
+Section~\ref{sec:budget} for every $r$ from $2$ to $m+1$.
+In all uses of that section in the finite range take $Y=0$ at
+$r=2,3$. For $r\ge4$ use \eqref{eq:broad} for $Y$, allowing also
+the maximum over the individual odd parts of the census counts or
+the bounds in Section~\ref{sec:rec} for $r\le8$.
+When \eqref{eq:testbroad} and \eqref{eq:testbulk} do not suffice,
+take the largest $t$ allowed by the rounded \eqref{eq:testsmall},
+rounding up to even at $r=5$ by the refinement there.
+Then check \eqref{eq:testlarge}. All comparisons pass.
+This proves \eqref{eq:allowance} and completes \eqref{eq:targetinterval}
+together with Section~\ref{sec:tail}.
+
+\begin{proof}[Conclusion of the proofs]
+Apply \eqref{eq:induction} from $m=11$ on, starting at $T_{10}<A_{10}$.
+The first comparison in \eqref{eq:targetinterval} gives
+\eqref{eq:main}, and the second gives \eqref{eq:wide} for $T_m(p)$,
+including $T_m=T_m(3)$. Together with the first exponents this proves
+Theorems~\ref{thm:threshold} and~\ref{thm:wide}.
+
+For $a\ge8$ retain just the summand $g(2^a p)$ in $T_{a+1}(p)$
+to get \eqref{eq:primeclaim}. The case $a=7$ follows from
+\eqref{eq:maxima}. Since $267^{50}<2^{36}247^{50}$,
+\eqref{eq:primeclaim} implies \eqref{eq:sharpprime} in the same range.
+At $a=5,6$ use \eqref{eq:maxima} directly. Equality holds at
+$(a,p)=(5,97)$. At $0\le a<5$ the prime $3$ gives
+$g(2^a\cdot3)\ge A_{a+1}$. Finally, for $a\ge7$ and any prime $p$
+we now have $g(2^a p)\le A_{a+1}\le S_{a+2}$, giving
+\eqref{eq:twostep} by \eqref{eq:main}. The cases $a\le6$ follow
+from \eqref{eq:maxima} and the census. This proves Theorem~\ref{thm:prime}.
+\end{proof}
+
+\appendix
+\section{Reproducing the finite proof}\label{sec:certificate}
+
+The ancillary directory contains the integer verifier and the
+inputs. Run the first command below in that directory with Python
+3.10 or later. Only the standard library is used. The other four
+commands regenerate and compare the GAP data.
+\begin{verbatim}
+python3 -I verify.py
+gap -A -q -b --quitonbreak census.g > regenerated.txt
+cmp census.txt regenerated.txt
+gap -A -q -b --quitonbreak actions.g > regenerated-actions.txt
+cmp actions.txt regenerated-actions.txt
+\end{verbatim}
+
+\subsection{Inputs}
+The first $2000$ lines of \texttt{census.txt} give
+\texttt{NumberSmallGroups} for successive orders from GAP's Small
+Groups library \cite{SmallGrp,BEO}. In particular the count at order
+$1024$ is $49\,487\,367\,289$ \cite{Burrell}. The next line records
+$g(3^7)=9310$. The last $22$ lines, prefixed by \texttt{S}, give
+$(|T|,|\Aut T|)$ for the simple groups in Lemma~\ref{lem:valuation}.
+They are obtained using \texttt{SimpleGroupsIterator} from order $60$
+through $1024^2-1$, retaining those with odd part below $1024$.
+The order $20160$ occurs twice. The versions used were GAP 4.16.1
+and SmallGrp 1.7.0.
+
+The file \texttt{actions.txt} gives $N_a$ for $0\le a\le7$,
+the two counts of $179$ and $949$ groups of order $128$, and the
+sum of abelianization orders at order $256$. For each $P$ in the
+library the script \texttt{actions.g} computes $P/P'$ and, through
+order $128$, the orbits of $\Aut P$ on that quotient. The remaining
+statistics use the generator rank, the exponent of the quotient,
+and its order.
+
+Two further inputs are specified in \texttt{verify.py}.
+The first is Burrell's count $g(3^9)=5\,937\,876\,645$
+\cite{Burrell9}. For the other, the last group numbers in ranks
+$4$ through $8$ in the order-$1024$ catalogue \cite[Section 2.1-1]{GRPS}
+are, in increasing order of rank,
+\[
+ 8\,844\,836,\quad754\,066\,184,\quad48\,760\,467\,954,\quad
+ 49\,487\,364\,310,\quad49\,487\,367\,275 .
+\]
+Consecutive differences give the four counts used in
+\eqref{eq:addrank}. The proof assumes the correctness of the
+censuses and simple group data. The verifier checks the digests of
+both GAP data files.
+
+\subsection{Directed rounding}
+The script uses integer operations and rational fractions. For
+$\log n$ of a positive integer, $\ceil{\log n}$ is the bit length
+of $n-1$. The ratio calculation uses units of $1/128$. For an
+integer $n$ set $s=\max(0,\lfloor\log n\rfloor+1-16)$.
+Bounds for $128\log n$ are
+\[
+ 128s+\floor{\log\left(\floor{n/2^s}^{128}\right)}
+ \quad\text{and}\quad
+ 128s+\ceil{\log\left(\ceil{n/2^s}^{128}\right)} .
+\]
+The updates in \eqref{eq:ratio} round down after subtracting the
+upper bound for the loss. The central term can be evaluated by
+taking the logarithm of $\sum_t 2^{kt}\min(L,\mu_t)$ and subtracting
+a lower bound on $\log L$. For $0\le v<1$ use
+$2^{-j-v}\le2^{-j}(1-v/2)$ by convexity to convert a lower bound
+on a logarithmic ratio into an upper bound on the reciprocal ratio.
+In \eqref{eq:broad} and \eqref{eq:bins} the separate nonintegral
+costs and logarithms are rounded up.
+
+For \eqref{eq:rankmoment} integer Newton iteration is followed by
+a check of the two inequalities defining a ceiling root. Gaussian
+coefficients over $\F_2$ and $\F_4$ are evaluated by
+$\gauss ntq=\gauss{n-1}{t-1}q+q^t\gauss{n-1}tq$ for $1\le t\le n$,
+unless the upper bound \eqref{eq:gauss} is used as indicated above.
+For the final scaling by $2^{m^2/d}$, $d=20$ or $50$, write
+$m^2=jd+k$ with $0\le k<d$. Use
+\[
+ 2^{j+k/d}\le 2^{j-20}\left\lceil\sqrt[d]{2^{20d+k}}\right\rceil
+\]
+and round the scaled bound up to a multiple of $10^{-4}$.
+
+For clarity, the only search in \eqref{eq:testlarge} inside a fixed
+rank is over $x,y$ in \eqref{eq:moving}. The check is accelerated
+as follows. If $18t\ge b$, try \eqref{eq:analyticN} first for all
+ranks. Otherwise, or if this fails, use $W_2(d,e)$ first at each
+rank. To bound the maximum on an interval $l\le x\le h$, use the
+larger endpoint value for the convex $A(d,x)$ and the right endpoint
+for the increasing $B(d,x)$. Take the larger value of the resulting
+linear function of $y$ at $\max(0,t-h)$ and $e$. Bisect the interval
+if this bound is insufficient, down to singletons if necessary.
+
+The following counts are included as diagnostics for a repeat run.
+The first three rows refer to Section~\ref{sec:bins}. The remaining
+three include all applications of Section~\ref{sec:budget}.
+\[
+\begin{array}{lr}
+\toprule
+\text{Calculation} & \text{Number}\\\midrule
+\text{Subsets estimated by \eqref{eq:bins}} &29776\\
+\text{Subsets expanded into individual orders} &764\\
+\text{Individual orders in those subsets} &227815\\
+\text{Pairs }(m,r)\text{ covered by \eqref{eq:testbroad}} &499422\\
+\text{Triples }(m,r,i)\text{ covered by \eqref{eq:testbulk}} &503494\\
+\text{Triples requiring \eqref{eq:testsmall} and \eqref{eq:testlarge}} &31096\\
+\bottomrule
+\end{array}
+\]
+For the primes the index $i=1$ here stands for all positive
+valuations, as in Section~\ref{sec:budget}. The last line of a
+successful run is \texttt{All checks through m = 1023 passed.}
+
+The optional file \texttt{Estimates.lean} checks the optimization
+in Corollary~\ref{cor:moving} and the polynomial comparisons in
+Section~\ref{sec:tail} after the elementary bounds on logarithms.
+It is independent of the Python calculation.
+
+\section*{Use of artificial intelligence}
+OpenAI Codex was used extensively in developing the arguments, writing
+the verification programs, testing the inequalities, and drafting this
+manuscript. The finite computations in the proof use integer
+arithmetic. The Lean development \cite{Lean} proves the previously
+known eventual sum inequality. The new results here have written
+proofs with the computational checks described in Appendix~\ref{sec:certificate}.
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{BEJ}
+A. Ballester-Bolinches, R. Esteban-Romero and P. Jim\'enez-Seral,
+Bounds on the number of maximal subgroups of finite groups,
+\emph{Results Math.} \textbf{78} (2023), Art.~35.
+\doi{10.1007/s00025-022-01806-1}.
+
+\bibitem{BEO}
+H. U. Besche, B. Eick and E. A. O'Brien,
+A millennium project: constructing small groups,
+\emph{Internat. J. Algebra Comput.} \textbf{12} (2002), 623--644.
+\doi{10.1142/S0218196702001115}.
+
+\bibitem{SmallGrp}
+H. U. Besche, B. Eick and E. A. O'Brien,
+\emph{SmallGrp, the GAP Small Groups Library}, version 1.7.0 (2026),
+\url{https://gap-packages.github.io/smallgrp/}, used with
+\href{https://www.gap-system.org/}{GAP 4.16.1}.
+
+\bibitem{BNV}
+S. R. Blackburn, P. M. Neumann and G. Venkataraman,
+\emph{Enumeration of Finite Groups}, Cambridge Tracts in Mathematics
+173, Cambridge University Press, 2007, Chapter~22, 259--268.
+\doi{10.1017/CBO9780511542756.023}.
+
+\bibitem{Bloom}
+T. F. Bloom, Erd\H os problem \#1160,
+\url{https://www.erdosproblems.com/1160}.
+
+\bibitem{Brown}
+K. S. Brown, \emph{Cohomology of Groups}, Graduate Texts in
+Mathematics 87, Springer, 1982. \doi{10.1007/978-1-4684-9327-6}.
+
+\bibitem{Burrell}
+D. Burrell, On the number of groups of order 1024,
+\emph{Comm. Algebra} \textbf{50} (2022), 2408--2410.
+\doi{10.1080/00927872.2021.2006680}.
+
+\bibitem{Burrell9}
+D. Burrell, The number of $p$-groups of order 19,683 and new lists
+of $p$-groups, \emph{Comm. Algebra} \textbf{51} (2023), 2673--2679.
+\doi{10.1080/00927872.2023.2169706}.
+
+\bibitem{GRPS}
+D. Burrell, \emph{GRPS1024, groups of order $1024$},
+GAP package manual, \texttt{Groups1024Information},
+\url{https://davidburrell.github.io/GRPS1024/doc/chap2.html}.
+
+\bibitem{Atlas}
+J. H. Conway, R. T. Curtis, S. P. Norton, R. A. Parker and R. A.
+Wilson, \emph{Atlas of Finite Groups}, Oxford University Press, 1985.
+
+\bibitem{Day}
+Erd\H os Problem a Day, \emph{\#1160: stronger group-count
+inequality holds at $m=11$}, 11 August 2026,
+\url{https://www.erdosproblemaday.com/day/1160-group-count-m11}.
+
+\bibitem{Feit}
+W. Feit and J. G. Thompson, Solvability of groups of odd order,
+\emph{Pacific J. Math.} \textbf{13} (1963), 775--1029.
+
+\bibitem{GNP}
+S. P. Glasby, A. C. Niemeyer and T. Popiel, On the second-largest
+Sylow subgroup of a finite simple group of Lie type,
+\arx{1712.05899} (2017).
+
+\bibitem{Gorenstein}
+D. Gorenstein, \emph{Finite Groups}, Harper \& Row, New York, 1968.
+
+\bibitem{GC}
+M. Guillabert and C. Camelo, Erd\H os problem \#1160: for $n\le2^m$,
+there are at most as many groups of order $n$ as of order $2^m$,
+preprint, 4 December 2026.
+\href{https://github.com/max-otc/crx-erdos-1160/blob/55adde401cba48c5834bb3d6121f05151de1561f/paper/erdos-1160.pdf}{GitHub, \texttt{max-otc/crx-erdos-1160}, revision \texttt{55adde4}}.
+
+\bibitem{GK}
+R. M. Guralnick and W. M. Kantor, Probabilistic generation of finite
+simple groups, \emph{J. Algebra} \textbf{234} (2000), 743--792.
+\doi{10.1006/jabr.2000.8357}.
+
+\bibitem{Higman}
+G. Higman, Enumerating $p$-groups. I: Inequalities,
+\emph{Proc. London Math. Soc.} (3) \textbf{10} (1960), 24--30.
+\doi{10.1112/plms/s3-10.1.24}.
+
+\bibitem{HS}
+G. Hochschild and J.-P. Serre, Cohomology of group extensions,
+\emph{Trans. Amer. Math. Soc.} \textbf{74} (1953), 110--134.
+\doi{10.1090/S0002-9947-1953-0052438-8}.
+
+\bibitem{KLST}
+W. Kimmerle, R. Lyons, R. Sandling and D. N. Teague, Composition
+factors from the group ring and Artin's theorem on orders of simple
+groups, \emph{Proc. London Math. Soc.} (3) \textbf{60} (1990),
+89--122. \doi{10.1112/plms/s3-60.1.89}.
+
+\bibitem{Kohl}
+S. Kohl, A bound on the order of the outer automorphism group
+of a finite simple group of given order, note,
+\url{https://stefan-kohl.github.io/preprints/outbound.pdf}.
+
+\bibitem{LQ}
+Y. Li and Y. Qiao, From almost tight $p$-group enumeration to
+$2$-group domination among finite groups, \arx{2610.14509v3} (2026).
+
+\bibitem{PY}
+J. Pakianathan and E. Yal\c c{\i}n, Quadratic maps and Bockstein
+closed group extensions, \arx{math/0606374} (2006).
+
+\bibitem{Lean}
+\texttt{siddsrini}, \emph{Erd\H os 1160: the cumulative-sum variant},
+Lean 4 development, 2026.
+\href{https://github.com/siddsrini/erdos-1160-sum-lean/tree/f333f523d493cc61393019abc6c068bf61324d08}{GitHub, \texttt{siddsrini/erdos-1160-sum-lean}, revision \texttt{f333f52}}.
+
+\bibitem{Sims}
+C. C. Sims, Enumerating $p$-groups,
+\emph{Proc. London Math. Soc.} (3) \textbf{15} (1965), 151--166.
+\doi{10.1112/plms/s3-15.1.151}.
+
+\bibitem{SX}
+N. Su and B. Xia, Almost all finite groups are $2$-groups of class
+two, \arx{2610.11092v1} (2026).
+\end{thebibliography}
+\end{document}

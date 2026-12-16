@@ -1,0 +1,29 @@
+Maxima for odd primes and a = 0,...,7 [1, 2, 5, 15, 54, 247, 1684, 21820]
+m =  0   S =         0   A =           1   T <= 0
+m =  1   S =         1   A =           1   T <= 2
+m =  2   S =         3   A =           2   T <= 7
+m =  3   S =         9   A =           5   T <= 23
+m =  4   S =        28   A =          14   T <= 79
+m =  5   S =        93   A =          51   T <= 268
+m =  6   S =       319   A =         267   T <= 1001
+m =  7   S =      1268   A =        2328   T <= 4684
+m =  8   S =      7012   A =       56092   T <= 36712   T(p) <= 38363
+m =  9   S =     92804   A =    10494213   T <= 1265679   T(p) <= 1772372
+m = 10   S =  11759892   A = 49487367289   T <= 455165915   T(p) <= 6349386002
+Components at m = 15 in units of 1/10000 [58, 4612, 8917, 21, 1, 588]
+m =  11 to  15   scaled interval bound <= 9583/10000
+m =  16 to  30   scaled interval bound <= 5185/10000
+m =  31 to  40   scaled interval bound <= 1745/10000
+m =  41 to  64   scaled interval bound <= 202/10000
+m =  65 to 109   scaled interval bound <= 5001/10000
+m = 110 to 165   scaled interval bound <= 5001/10000
+m = 166 to 191   scaled interval bound <= 5001/10000
+        bins  29776
+    expanded  764
+      orders  227815
+       broad  499422
+        bulk  503494
+  small_only  0
+   all_ranks  0
+       split  31096
+All checks through m = 1023 passed.

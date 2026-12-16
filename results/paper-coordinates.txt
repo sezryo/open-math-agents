@@ -1,0 +1,2 @@
+'Erdos1160Review.swap_fails_to_multiply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1160Review.corrected_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
