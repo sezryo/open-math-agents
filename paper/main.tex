@@ -28,7 +28,7 @@
 \hypersetup{pdftitle={When do groups of order 2\string^m form a majority?},
   pdfauthor={Yve (Yiwei) Meng},
   pdfkeywords={group enumeration, group cohomology, Erdos problem 1160},
-  pdfsubject={Finite groups, enumeration, and Erdos problem 1160}}
+  pdfsubject={A solution of Erd\H{o}s problem 1160 and sharp thresholds in group enumeration}}
 \setlength{\emergencystretch}{1.5em}
 \allowdisplaybreaks[1]
 \newtheorem{theorem}{Theorem}
@@ -66,36 +66,35 @@
 
 \begin{abstract}
 Let $g(n)$ count the isomorphism classes of groups of order $n$.
-We prove that $g(2^m)$ exceeds the sum of $g(n)$ over all smaller
-positive orders for every $m\ge7$. If one counts all groups of order
-less than $2^{m+1}$, those of order $2^m$ still form a strict majority
-for every $m\ge8$. Both thresholds are best possible. For $m\ge9$
-the two sums over the remaining orders are less than
-$2^{-m^2/20}g(2^m)$ and $2^{-m^2/50}g(2^m)$. We also prove
+For each $m\ge0$ we prove $g(n)\le g(2^m)$ whenever
+$1\le n\le2^m$. This solves Erd\H os problem~1160, recovering
+the result of Guillabert and Camelo. For the sum variant we show that
+$g(2^m)$ exceeds the sum of $g(n)$ over all smaller positive orders
+for $m\ge7$. For $m\ge8$, groups of
+order $2^m$ form a strict majority among all groups of order less than
+$2^{m+1}$. Both thresholds are sharp. For $m\ge9$ the two sums over
+the other orders are less than $2^{-m^2/20}g(2^m)$ and
+$2^{-m^2/50}g(2^m)$, respectively. We also prove
 $g(2^a p)<g(2^{a+1})$ for every odd prime $p$ and every integer
 $a\ge5$, as conjectured by Blackburn, Neumann and Venkataraman,
 and determine the best bound of the form
 $g(2^a p)\le 2^{-c(a+1)^2}g(2^{a+1})$.
-The proof combines moments of central extensions at fixed
-abelianization order with counts of $2$-groups admitting an odd-order
-automorphism. An accompanying integer calculation verifies the finite
-range.
+The proof uses moments of central extensions at fixed abelianization
+order, counts of $2$-groups admitting an odd-order automorphism,
+and exact integer calculations.
 \end{abstract}
 
 \maketitle
 
 \section{Introduction}
 
-Write $g(n)$ for the number of isomorphism classes of groups of order
-$n$. We ask when a single order accounts for more groups than all
-the other orders up to a given bound. Put
+Let $g(n)$ count groups of order $n$ up to isomorphism. For integers $m,a\ge0$ put
 \[
  F(X)=\sum_{1\le n\le X}g(n),\quad A_m=g(2^m),\quad
  S_m=F(2^m-1),\quad T_m=F(2^{m+1}-1)-A_m.
 \]
-The indices $m$ and $a$ are nonnegative integers. The sum $S_m$
-counts all groups of smaller order. The sum $T_m$
-also includes the orders strictly between $2^m$ and $2^{m+1}$.
+Thus $S_m$ counts groups of order below $2^m$, and $T_m$ also counts those
+of order strictly between $2^m$ and $2^{m+1}$.
 \[
 \begin{array}{c@{\qquad}rrrrrr}
 \toprule
@@ -107,13 +106,12 @@ also includes the orders strictly between $2^m$ and $2^{m+1}$.
 \bottomrule
 \end{array}
 \]
-Erd\H os problem 1160 \cite{Bloom} asks whether $g(n)\le A_m$
-whenever $1\le n\le2^m$. Blackburn, Neumann and Venkataraman
-\cite[Questions 22.16--22.18]{BNV} discuss this problem, a comparison
-for orders $2^a p$, and the stronger comparison with $S_m$.
-They suggest $7$ as a possible threshold for the last inequality.
+Erd\H os problem~1160 \cite{Bloom} asks whether $g(n)\le A_m$
+for $1\le n\le2^m$. Blackburn, Neumann and Venkataraman
+\cite[Questions 22.16--22.18]{BNV} suggest $7$ as a possible threshold
+for the stronger inequality $S_m\le A_m$.
 
-\begin{theorem}\label{thm:threshold}
+\begin{theorem}[Sum variant]\label{thm:threshold}
 One has $S_m\le A_m$ precisely for $m=0$, $m=1$ and $m\ge7$.
 Equality holds only at $m=1$. Moreover,
 \begin{equation}\label{eq:main}
@@ -121,10 +119,18 @@ Equality holds only at $m=1$. Moreover,
 \end{equation}
 \end{theorem}
 
-In particular, $g(n)<A_m$ for $1\le n<2^m$ and $m\ge2$.
-For $m\ge7$ this follows by retaining one term. The five smaller
-cases follow from the census. Together with $g(1)=g(2)=1$ this gives
-the pointwise inequality in problem 1160.
+\begin{corollary}[Solution of Erd\H os problem~1160]\label{cor:erdos}
+For integers $m\ge0$ and $1\le n\le2^m$,
+we have $g(n)\le g(2^m)$, with equality if and only if $n=2^m$
+or $(m,n)=(1,1)$.
+\end{corollary}
+\begin{proof}
+For $n<2^m$ and $m\ge7$, Theorem~\ref{thm:threshold} gives
+$g(n)\le S_m<A_m$. For $m=2,\ldots,6$, the census in
+Appendix~\ref{sec:certificate} gives $1,2,5,15,52$ for
+$\max_{1\le n<2^m}g(n)$, strictly below the respective values
+$2,5,14,51,267$ of $A_m$. For $m\le1$ use $g(1)=g(2)=1$.
+\end{proof}
 
 What happens as the upper bound passes $2^m$? At $m=7$ there
 are $1268$ groups below order $128$ and $2328$ of order $128$.
